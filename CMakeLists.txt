@@ -159,6 +159,34 @@ set_target_properties(${PLUGIN_NAME} PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/plugins/${PLUGIN_NAME}"
 )
 
+# --- Code Signing ---
+# Signs the DLL with osslsigncode when both paths are set (in
+# CMakeUserPresets.json), before the deploy steps below copy it.
+set(CODESIGN_CERT "" CACHE FILEPATH "Code signing certificate (PEM)")
+set(CODESIGN_KEY "" CACHE FILEPATH "Code signing private key (PEM)")
+set(CODESIGN_TIMESTAMP_URL "" CACHE STRING
+    "Optional RFC 3161 timestamp server for the signature")
+if(CODESIGN_CERT AND CODESIGN_KEY)
+  find_program(OSSLSIGNCODE osslsigncode REQUIRED)
+  set(CODESIGN_ARGS -certs "${CODESIGN_CERT}" -key "${CODESIGN_KEY}"
+      -h sha256 -n "${PLUGIN_NAME}")
+  if(CODESIGN_TIMESTAMP_URL)
+    list(APPEND CODESIGN_ARGS -ts "${CODESIGN_TIMESTAMP_URL}")
+  endif()
+  message(STATUS "  [SIGN]     ${CODESIGN_CERT}")
+  add_custom_command(TARGET ${PLUGIN_NAME} POST_BUILD
+        COMMAND "${OSSLSIGNCODE}" sign ${CODESIGN_ARGS}
+            -in "$<TARGET_FILE:${PLUGIN_NAME}>"
+            -out "$<TARGET_FILE:${PLUGIN_NAME}>.signed"
+        COMMAND ${CMAKE_COMMAND} -E rename
+            "$<TARGET_FILE:${PLUGIN_NAME}>.signed"
+            "$<TARGET_FILE:${PLUGIN_NAME}>"
+        COMMENT "Signing ${PLUGIN_NAME}"
+        VERBATIM
+    )
+endif()
+# --- End of Code Signing ---
+
 # --- Deployment ---
 # Paths are set via CMakePresets.json / CMakeUserPresets.json:
 #   ATS_PLUGINS_DIR   — American Truck Simulator  plugins dir
