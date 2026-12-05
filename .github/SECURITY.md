@@ -25,7 +25,7 @@ rather stay anonymous.
 ## Scope
 
 In scope: the MotionCab plugin (`motioncab.dll`), the files it reads
-(settings, profiles, `cabin_layouts.json`, its sound bank) and the
+(settings, `truck_settings.json`, `cabin_layouts.json`, its sound bank) and the
 release downloads published in this repository.
 
 Out of scope, please report these upstream:

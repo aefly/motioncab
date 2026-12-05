@@ -1,7 +1,7 @@
 #pragma once
 
-#include "core/Settings.hpp"
 #include "effects/ConfigurableEffect.hpp"
+#include "settings/Settings.hpp"
 
 #include <random>
 

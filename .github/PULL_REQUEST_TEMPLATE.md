@@ -31,10 +31,10 @@
 - [ ] Effect overrides `NeedsDriverSeat()`, if it only makes sense in the
       driver's seat
 - [ ] Effects that shouldn't run together declared in
-      `conflicts::kPauses` (`src/core/Conflicts.hpp`), if any
-- [ ] Setting declared in `settings::kAll` (`src/core/Settings.hpp`)
-- [ ] New effect listed in `kEffects` (`src/ui/EffectTabs.cpp`)
-- [ ] Keybind declared in `src/core/Keybinds.hpp` (`kAllActions`), if any
+      `conflicts::kPauses` (`src/settings/Conflicts.hpp`), if any
+- [ ] Setting declared in `settings::kAll` (`src/settings/Settings.hpp`)
+- [ ] New effect listed in `kEffects` (`src/ui/pages/EffectTabs.cpp`)
+- [ ] Keybind declared in `src/settings/Keybinds.hpp` (`kAllActions`), if any
 - [ ] Text added to every `localization/*.json` file
 - [ ] `README.md`'s settings table updated, if a setting changed
 - [ ] Checked `./SPF_API` docs before implementing/modifying an SDK interaction

@@ -9,14 +9,14 @@
 #include "SPF_Plugin.h"
 #include "SPF_TelemetryData.h"
 #include "SPF_Telemetry_API.h"
-#include "core/CameraRig.hpp"
-#include "core/Keybinds.hpp"
 #include "effects/EffectManager.hpp"
 #include "effects/cabin/cabin_audio/CabinAudioEffect.hpp"
 #include "effects/manual/ManualZoomEffect.hpp"
 #include "effects/manual/cabin_walk/CabinLayouts.hpp"
 #include "effects/manual/cabin_walk/CabinWalkEffect.hpp"
 #include "effects/manual/cabin_walk/CabinWalkSounds.hpp"
+#include "game/CameraRig.hpp"
+#include "settings/Keybinds.hpp"
 
 #include <atomic>
 #include <chrono>

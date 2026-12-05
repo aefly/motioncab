@@ -1,6 +1,6 @@
 #include "SteeringCameraEffect.hpp"
 
-#include "effects/Telemetry.hpp"
+#include "game/Telemetry.hpp"
 #include "math/Units.hpp"
 
 #include <algorithm>

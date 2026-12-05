@@ -1,8 +1,8 @@
 #include "CabinAudioEffect.hpp"
 
 #include "core/PluginContext.hpp"
-#include "effects/Telemetry.hpp"
 #include "effects/manual/cabin_walk/CabinLayouts.hpp"
+#include "game/Telemetry.hpp"
 #include "math/Units.hpp"
 
 #include <algorithm>

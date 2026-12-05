@@ -1,9 +1,9 @@
 #include "TruckSettings.hpp"
 
-#include "core/Keybinds.hpp"
 #include "core/PluginContext.hpp"
-#include "core/Settings.hpp"
-#include "core/Strings.hpp"
+#include "settings/Keybinds.hpp"
+#include "settings/Settings.hpp"
+#include "util/Strings.hpp"
 
 #include "SPF_JsonReader_API.h"
 

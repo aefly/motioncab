@@ -1,7 +1,7 @@
 #pragma once
 
 #include "SPF_TelemetryData.h"
-#include "core/Strings.hpp"
+#include "util/Strings.hpp"
 
 #include <array>
 #include <cstdint>

@@ -1,9 +1,9 @@
 #include "Manifest.hpp"
 
-#include "core/Keybinds.hpp"
 #include "core/Links.hpp"
 #include "core/PluginContext.hpp"
-#include "core/Settings.hpp"
+#include "settings/Keybinds.hpp"
+#include "settings/Settings.hpp"
 #include "ui/SettingsWindow.hpp"
 
 #include <string>

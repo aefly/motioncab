@@ -1,9 +1,9 @@
 #include "Widgets.hpp"
 
 #include "SPF_Icons.h"
-#include "core/Loc.hpp"
 #include "core/PluginContext.hpp"
-#include "core/TruckSettings.hpp"
+#include "settings/TruckSettings.hpp"
+#include "util/Loc.hpp"
 
 #include <algorithm>
 #include <cctype>

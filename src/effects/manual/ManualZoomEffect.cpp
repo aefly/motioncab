@@ -1,8 +1,8 @@
 #include "ManualZoomEffect.hpp"
 
-#include "core/Keybinds.hpp"
 #include "effects/manual/SideLookEffect.hpp"
 #include "math/Units.hpp"
+#include "settings/Keybinds.hpp"
 
 #include <algorithm>
 #include <cmath>

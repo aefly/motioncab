@@ -1,7 +1,7 @@
 #include "BlindspotViewerEffect.hpp"
 
-#include "core/Keybinds.hpp"
 #include "math/Noise.hpp"
+#include "settings/Keybinds.hpp"
 
 #include <algorithm>
 

@@ -240,16 +240,20 @@ game's `plugins/spfPlugins/MotionCab/`.
 ├── src/
 │   ├── Plugin.cpp                    Lifecycle callbacks, telemetry wiring, per-frame driver
 │   ├── core/
-│   │   ├── Manifest.cpp / .hpp       Plugin identity, settings defaults, keybinds, window
-│   │   ├── CameraRig.cpp / .hpp      Writes the effects' offset into the interior camera
 │   │   ├── PluginContext.cpp / .hpp  Shared plugin state
+│   │   ├── Manifest.cpp / .hpp       Plugin identity, settings defaults, keybinds, window
+│   │   └── Links.hpp                 Plugin URLs
+│   ├── settings/
 │   │   ├── Settings.cpp / .hpp       Every setting: key, default, slider range
 │   │   ├── TruckSettings.cpp / .hpp  Settings saved per truck model, migrations
 │   │   ├── Conflicts.hpp             Which effects pause which
+│   │   └── Keybinds.hpp              Keybind action names and key polling helpers
+│   ├── game/
+│   │   ├── CameraRig.cpp / .hpp      Writes the effects' offset into the interior camera
+│   │   └── Telemetry.hpp             Telemetry readings shared by effects
+│   ├── util/
 │   │   ├── Loc.cpp / .hpp            Translated string lookup (loc::Tr)
-│   │   ├── Keybinds.hpp              Keybind action names and key polling helpers
-│   │   ├── Strings.hpp               Case-insensitive string helpers
-│   │   └── Links.hpp                 Plugin URLs
+│   │   └── Strings.hpp               Case-insensitive string helpers
 │   ├── math/
 │   │   ├── SpringDamper.hpp          Critically-damped spring, the core smoothing primitive
 │   │   ├── Noise.hpp                 Deterministic gradient noise
@@ -260,7 +264,6 @@ game's `plugins/spfPlugins/MotionCab/`.
 │   │   ├── Effect.hpp                Base effect interface + HeadOffset struct
 │   │   ├── ConfigurableEffect.hpp    Base for effects: enabled toggle + settings access
 │   │   ├── EffectManager.cpp / .hpp  Owns/drives all HeadOffset-based effects
-│   │   ├── Telemetry.hpp             Telemetry readings shared by effects
 │   │   ├── driving/                  HeadMotion, BodyDynamics, SteeringCamera
 │   │   ├── road/                     Suspension, RoadIrregularity, SpeedShake,
 │   │   │                             Surface (ground classification)
@@ -279,12 +282,13 @@ game's `plugins/spfPlugins/MotionCab/`.
 │   │           └── InteriorCameraOverride.* Swaps the camera's limits while out of the seat
 │   └── ui/
 │       ├── SettingsWindow.cpp / .hpp MotionCab Quick Settings window
-│       ├── EffectTabs.cpp / .hpp     Driving/Road/Cabin/Manual tabs
-│       ├── CabinLayoutPanel.cpp/.hpp Cabin Walk's layout panel (Advanced)
-│       ├── SettingsTab.cpp / .hpp    Settings tab: keybind, truck copy/reset
-│       ├── AboutTab.cpp / .hpp       About tab
 │       ├── Widgets.cpp / .hpp        Shared look and widgets
-│       └── OpenUrl.cpp / .hpp        Opens a URL in the system browser
+│       ├── OpenUrl.cpp / .hpp        Opens a URL in the system browser
+│       └── pages/
+│           ├── EffectTabs.cpp / .hpp     Driving/Road/Cabin/Manual tabs
+│           ├── CabinLayoutPanel.cpp/.hpp Cabin Walk's layout panel (Advanced)
+│           ├── SettingsTab.cpp / .hpp    Settings tab: keybind, truck copy/reset
+│           └── AboutTab.cpp / .hpp       About tab
 ├── data/
 │   ├── logo.png                      About tab logo
 │   └── sounds/                       Cabin Walk's FMOD bank
@@ -292,14 +296,15 @@ game's `plugins/spfPlugins/MotionCab/`.
 │   └── <lang>.json                   UI text, one file per language
 ├── SPF_API/                          SPF Framework SDK headers
 ├── cmake/
-│   └── toolchain-mingw.cmake         MinGW cross-compile toolchain
+│   ├── toolchain-mingw.cmake         MinGW cross-compile toolchain
+│   └── version.rc.in                 Windows version resource
 ├── .github/workflows/build.yaml      CI/CD
 ├── .github/scripts/
 │   └── check-localization.py         Checks every language file against en.json
+├── .github/CONTRIBUTING.md           Build, coding standards, translations
 ├── CMakeLists.txt                    Plugin sources, deploy steps
 ├── CMakePresets.json                 Toolchain/build-type presets
 ├── CMakeUserPresets.json.example     Template for your game deploy paths
-├── version.rc.in                     Windows version resource
 └── LICENSE                           Project license
 ```
 
@@ -308,9 +313,9 @@ game's `plugins/spfPlugins/MotionCab/`.
 ## Contributing
 
 Bug reports, feature requests, pull requests and translation fixes are
-welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md) for build instructions,
-coding standards, how to improve a translation or add a language, and
-how to submit a change.
+welcome — see [CONTRIBUTING.md](./.github/CONTRIBUTING.md) for build
+instructions, coding standards, how to improve a translation or add a
+language, and how to submit a change.
 
 ## Roadmap
 

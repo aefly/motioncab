@@ -1,7 +1,7 @@
 # ======================================================================
 #  MotionCab - Dynamic Head-Motion for ETS2 and ATS
 # ======================================================================
-#  - Based on the SPF-Framework
+#  - Based on SPF-Framework
 #  - Supports Cross-compilation from Linux via CMake presets.
 # ======================================================================
 
@@ -58,19 +58,15 @@ set(PLUGIN_DESCRIPTION "Dynamic Head-Motion for ETS2 and ATS")
 
 set(PLUGIN_SOURCES
     "src/Plugin.cpp"
-    "src/core/CameraRig.cpp"
-    "src/core/Loc.cpp"
     "src/core/Manifest.cpp"
     "src/core/PluginContext.cpp"
-    "src/core/Settings.cpp"
-    "src/core/TruckSettings.cpp"
     "src/effects/EffectManager.cpp"
     "src/effects/cabin/EngineStartStopEffect.cpp"
     "src/effects/cabin/EngineVibrationEffect.cpp"
     "src/effects/cabin/IdleBreathingEffect.cpp"
     "src/effects/cabin/NaturalHeadMovementEffect.cpp"
-    "src/effects/cabin/cabin_audio/FmodLibrary.cpp"
     "src/effects/cabin/cabin_audio/CabinAudioEffect.cpp"
+    "src/effects/cabin/cabin_audio/FmodLibrary.cpp"
     "src/effects/cabin/cabin_audio/SpatialDsp.cpp"
     "src/effects/driving/BodyDynamicsEffect.cpp"
     "src/effects/driving/HeadMotionEffect.cpp"
@@ -86,13 +82,17 @@ set(PLUGIN_SOURCES
     "src/effects/road/RoadIrregularityEffect.cpp"
     "src/effects/road/SpeedShakeEffect.cpp"
     "src/effects/road/SuspensionEffect.cpp"
-    "src/ui/AboutTab.cpp"
-    "src/ui/CabinLayoutPanel.cpp"
-    "src/ui/EffectTabs.cpp"
+    "src/game/CameraRig.cpp"
+    "src/settings/Settings.cpp"
+    "src/settings/TruckSettings.cpp"
     "src/ui/OpenUrl.cpp"
-    "src/ui/SettingsTab.cpp"
     "src/ui/SettingsWindow.cpp"
     "src/ui/Widgets.cpp"
+    "src/ui/pages/AboutTab.cpp"
+    "src/ui/pages/CabinLayoutPanel.cpp"
+    "src/ui/pages/EffectTabs.cpp"
+    "src/ui/pages/SettingsTab.cpp"
+    "src/util/Loc.cpp"
 )
 
 # --- Windows Version Resource (Company, Description, Version, Copyright) ---
@@ -100,10 +100,10 @@ set(PLUGIN_SOURCES
 if(WIN32)
   # project(VERSION ...) leaves MINOR/PATCH as empty strings (not "0") when
   # a tag has fewer than 3 numeric components (e.g. a `vX.Y` release tag,
-  # via build.yaml's version-injection sed) — version.rc.in's FILEVERSION/
-  # PRODUCTVERSION would then get a stray double comma and fail to compile
-  # with windres. Defaulting the missing components here keeps it robust
-  # regardless of how the tag was written.
+  # via build.yaml's version-injection sed) — cmake/version.rc.in's
+  # FILEVERSION/PRODUCTVERSION would then get a stray double comma and fail
+  # to compile with windres. Defaulting the missing components here keeps it
+  # robust regardless of how the tag was written.
   if(NOT PROJECT_VERSION_MINOR)
     set(PROJECT_VERSION_MINOR 0)
   endif()
@@ -111,7 +111,7 @@ if(WIN32)
     set(PROJECT_VERSION_PATCH 0)
   endif()
   configure_file(
-        "${CMAKE_CURRENT_SOURCE_DIR}/version.rc.in"
+        "${CMAKE_CURRENT_SOURCE_DIR}/cmake/version.rc.in"
         "${CMAKE_CURRENT_BINARY_DIR}/version.rc"
         @ONLY
     )
@@ -130,7 +130,7 @@ target_include_directories(${PLUGIN_NAME} PRIVATE
 
 # --- Manifest Identity ---
 # Single source of truth for Info_SetAuthor/Version in Manifest.cpp and the
-# About tab, kept in sync with version.rc.in via the same CMake variables.
+# About tab, kept in sync with cmake/version.rc.in via the same CMake variables.
 # The manifest's description is a localization key (Info_SetDescriptionKey),
 # so PLUGIN_DESCRIPTION is only version.rc's FileDescription.
 target_compile_definitions(${PLUGIN_NAME} PRIVATE

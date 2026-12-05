@@ -1,6 +1,6 @@
 #include "SideLookEffect.hpp"
 
-#include "core/Keybinds.hpp"
+#include "settings/Keybinds.hpp"
 
 #include <cmath>
 

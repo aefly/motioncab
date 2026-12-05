@@ -1,8 +1,8 @@
 #pragma once
 
-#include "core/Settings.hpp"
 #include "effects/ConfigurableEffect.hpp"
 #include "math/SpringDamper.hpp"
+#include "settings/Settings.hpp"
 
 namespace motioncab {
 

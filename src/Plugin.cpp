@@ -9,12 +9,8 @@
 #include "SPF_UI_API.h"
 #include "SPF_Vehicle_API.h"
 
-#include "core/Keybinds.hpp"
-#include "core/Loc.hpp"
 #include "core/Manifest.hpp"
 #include "core/PluginContext.hpp"
-#include "core/TruckSettings.hpp"
-#include "effects/Telemetry.hpp"
 #include "effects/cabin/EngineStartStopEffect.hpp"
 #include "effects/cabin/EngineVibrationEffect.hpp"
 #include "effects/cabin/IdleBreathingEffect.hpp"
@@ -30,9 +26,13 @@
 #include "effects/road/RoadIrregularityEffect.hpp"
 #include "effects/road/SpeedShakeEffect.hpp"
 #include "effects/road/SuspensionEffect.hpp"
+#include "game/Telemetry.hpp"
 #include "math/Units.hpp"
+#include "settings/Keybinds.hpp"
+#include "settings/TruckSettings.hpp"
 #include "ui/SettingsWindow.hpp"
 #include "ui/Widgets.hpp"
+#include "util/Loc.hpp"
 
 #include <chrono>
 #include <cmath>

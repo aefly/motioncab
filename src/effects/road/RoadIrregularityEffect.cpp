@@ -1,6 +1,6 @@
 #include "RoadIrregularityEffect.hpp"
 
-#include "effects/Telemetry.hpp"
+#include "game/Telemetry.hpp"
 #include "math/Noise.hpp"
 
 #include <algorithm>

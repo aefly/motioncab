@@ -1,7 +1,7 @@
 #include "FmodLibrary.hpp"
 
 #include "core/PluginContext.hpp"
-#include "core/Strings.hpp"
+#include "util/Strings.hpp"
 
 #include <windows.h>
 

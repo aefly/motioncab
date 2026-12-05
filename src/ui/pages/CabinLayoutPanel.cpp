@@ -1,10 +1,10 @@
 #include "CabinLayoutPanel.hpp"
 
 #include "SPF_Icons.h"
-#include "core/Loc.hpp"
 #include "core/PluginContext.hpp"
 #include "effects/manual/cabin_walk/CabinLayouts.hpp"
 #include "ui/Widgets.hpp"
+#include "util/Loc.hpp"
 
 #include <initializer_list>
 #include <string>

@@ -2,10 +2,10 @@
 
 #include "SPF_Camera_API.h"
 #include "SPF_KeyBinds_API.h"
-#include "core/CameraRig.hpp"
-#include "core/Settings.hpp"
 #include "effects/ConfigurableEffect.hpp"
+#include "game/CameraRig.hpp"
 #include "math/SpringDamper.hpp"
+#include "settings/Settings.hpp"
 
 namespace motioncab {
 

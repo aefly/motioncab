@@ -1,8 +1,8 @@
 #include "PluginContext.hpp"
 
-#include "core/Settings.hpp"
 #include "effects/ConfigurableEffect.hpp"
 #include "effects/manual/SideLookEffect.hpp"
+#include "settings/Settings.hpp"
 
 namespace motioncab {
 

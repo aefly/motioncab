@@ -1,13 +1,13 @@
 #include "SettingsWindow.hpp"
 
 #include "SPF_Icons.h"
-#include "core/Loc.hpp"
 #include "core/PluginContext.hpp"
-#include "core/TruckSettings.hpp"
-#include "ui/AboutTab.hpp"
-#include "ui/EffectTabs.hpp"
-#include "ui/SettingsTab.hpp"
+#include "settings/TruckSettings.hpp"
 #include "ui/Widgets.hpp"
+#include "ui/pages/AboutTab.hpp"
+#include "ui/pages/EffectTabs.hpp"
+#include "ui/pages/SettingsTab.hpp"
+#include "util/Loc.hpp"
 
 #include <algorithm>
 #include <array>

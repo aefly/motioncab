@@ -1,8 +1,8 @@
 #include "CabinWalkEffect.hpp"
 
-#include "core/Keybinds.hpp"
-#include "effects/Telemetry.hpp"
+#include "game/Telemetry.hpp"
 #include "math/Units.hpp"
+#include "settings/Keybinds.hpp"
 
 #include <algorithm>
 #include <cmath>

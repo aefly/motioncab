@@ -1,9 +1,9 @@
 #pragma once
 
-#include "core/Settings.hpp"
 #include "effects/ConfigurableEffect.hpp"
 #include "effects/road/Surface.hpp"
 #include "math/SpringDamper.hpp"
+#include "settings/Settings.hpp"
 
 #include <array>
 #include <cstdint>

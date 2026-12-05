@@ -1,6 +1,6 @@
 #pragma once
 
-#include "core/Settings.hpp"
+#include "settings/Settings.hpp"
 
 #include <algorithm>
 #include <string_view>

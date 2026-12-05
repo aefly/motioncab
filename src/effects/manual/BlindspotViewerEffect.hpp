@@ -1,9 +1,9 @@
 #pragma once
 
-#include "core/Keybinds.hpp"
-#include "core/Settings.hpp"
 #include "effects/ConfigurableEffect.hpp"
 #include "math/SpringDamper.hpp"
+#include "settings/Keybinds.hpp"
+#include "settings/Settings.hpp"
 
 #include "SPF_KeyBinds_API.h"
 

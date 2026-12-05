@@ -1,8 +1,8 @@
 #include "EffectManager.hpp"
 
-#include "core/Conflicts.hpp"
 #include "core/PluginContext.hpp"
 #include "math/Units.hpp"
+#include "settings/Conflicts.hpp"
 
 #include <algorithm>
 #include <string>

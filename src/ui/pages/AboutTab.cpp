@@ -2,10 +2,10 @@
 
 #include "SPF_Icons.h"
 #include "core/Links.hpp"
-#include "core/Loc.hpp"
 #include "core/PluginContext.hpp"
 #include "ui/OpenUrl.hpp"
 #include "ui/Widgets.hpp"
+#include "util/Loc.hpp"
 
 #include <algorithm>
 #include <cstdio>

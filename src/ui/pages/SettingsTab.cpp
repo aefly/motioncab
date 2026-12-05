@@ -1,11 +1,11 @@
 #include "SettingsTab.hpp"
 
 #include "SPF_Icons.h"
-#include "core/Keybinds.hpp"
-#include "core/Loc.hpp"
 #include "core/PluginContext.hpp"
-#include "core/TruckSettings.hpp"
+#include "settings/Keybinds.hpp"
+#include "settings/TruckSettings.hpp"
 #include "ui/Widgets.hpp"
+#include "util/Loc.hpp"
 
 #include <algorithm>
 #include <string>

@@ -35,10 +35,10 @@ game's `plugins/spfPlugins/MotionCab/`.
   - Active in the interior (cabin) camera view only (Cabin Audio's
     `outside` setting is the one exception, by the player's choice).
   - Shown in MotionCab's own Quick Settings window. Declare each setting
-    once in `settings::kAll` (`src/core/Settings.hpp`): the
+    once in `settings::kAll` (`src/settings/Settings.hpp`): the
     manifest, the Quick Settings window and the per-truck settings are all
     generated from it. A new effect also needs its entry in `kEffects`
-    (`src/ui/EffectTabs.cpp`).
+    (`src/ui/pages/EffectTabs.cpp`).
 - Read the SPF SDK headers in `SPF_API/` before implementing or modifying
   any SDK interaction.
 - Make sure a new feature doesn't conflict with an existing effect before
@@ -51,23 +51,32 @@ game's `plugins/spfPlugins/MotionCab/`.
   elsewhere in the cabin.
 - If an effect shouldn't run alongside another one (e.g. Natural Head
   Movement and Idle Breathing), declare the pair in `conflicts::kPauses`
-  (`src/core/Conflicts.hpp`): while the first is enabled, the second fades
+  (`src/settings/Conflicts.hpp`): while the first is enabled, the second fades
   out, its settings untouched, and the Quick Settings window says so.
-- Declare a new keybind action once in `src/core/Keybinds.hpp` (default
+- Declare a new keybind action once in `src/settings/Keybinds.hpp` (default
   key and localization key) and add it to `kAllActions`, plus
   `kPolledActions` if the effect polls it.
 - Reuse the shared helpers (`src/math/Units.hpp`,
-  `src/effects/Telemetry.hpp`, `src/effects/road/Surface.hpp`,
-  `src/core/Keybinds.hpp`) rather than duplicating their logic in an
+  `src/game/Telemetry.hpp`, `src/effects/road/Surface.hpp`,
+  `src/settings/Keybinds.hpp`) rather than duplicating their logic in an
   effect.
 
 ## Code layout
 
 - `src/Plugin.cpp` is the entry point and stays alone at the `src/` root.
-  Shared code goes in `src/core/`, the math primitives in `src/math/`,
-  the Quick Settings window in `src/ui/`, and each effect in
-  `src/effects/<group>/`, the group being its `settings.<group>.*` one
-  (`driving`, `road`, `cabin` or `manual`).
+  Each other folder has one job:
+  - `src/core/`: the plugin's shared state, manifest and links.
+  - `src/settings/`: the settings, keybinds and effect conflicts
+    declarations, and the per-truck settings.
+  - `src/game/`: what reads or drives the game (the camera rig, the
+    telemetry helpers).
+  - `src/effects/`: the effect framework at its root, each effect in
+    `src/effects/<group>/`, the group being its `settings.<group>.*` one
+    (`driving`, `road`, `cabin` or `manual`).
+  - `src/math/`: the math primitives.
+  - `src/ui/`: the Quick Settings window and its widgets, its pages in
+    `src/ui/pages/`.
+  - `src/util/`: localization and string helpers.
 - Includes: a `.cpp` includes its own header first, by its bare name
   (`"Foo.hpp"`). Every other project header goes by its path from `src/`
   (`"core/PluginContext.hpp"`), even from the same folder. Keep each block
@@ -134,7 +143,7 @@ may not render.
 
 Never hardcode user-facing text. Add a key to `en.json` and every other
 language file, then look it up with `loc::Tr()` (see
-`src/core/Loc.hpp`). A setting's title and description live under
+`src/util/Loc.hpp`). A setting's title and description live under
 its own config key plus `.title`/`.desc`
 (e.g. `settings.road.suspension.reactivity.title`).
 `check-localization.py` also fails if `en.json` lacks a key the code needs

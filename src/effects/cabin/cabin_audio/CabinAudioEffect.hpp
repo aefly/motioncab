@@ -3,11 +3,11 @@
 #include "SPF_Config_API.h"
 #include "SPF_Sound_API.h"
 #include "SPF_TelemetryData.h"
-#include "core/Settings.hpp"
 #include "effects/ConfigurableEffect.hpp"
 #include "effects/Effect.hpp"
 #include "effects/cabin/cabin_audio/FmodLibrary.hpp"
 #include "effects/cabin/cabin_audio/SpatialDsp.hpp"
+#include "settings/Settings.hpp"
 
 #include <chrono>
 

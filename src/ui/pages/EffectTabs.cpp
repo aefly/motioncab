@@ -1,14 +1,14 @@
 #include "EffectTabs.hpp"
 
 #include "SPF_Icons.h"
-#include "core/Conflicts.hpp"
-#include "core/Keybinds.hpp"
-#include "core/Loc.hpp"
 #include "core/PluginContext.hpp"
-#include "core/Settings.hpp"
-#include "core/Strings.hpp"
-#include "ui/CabinLayoutPanel.hpp"
+#include "settings/Conflicts.hpp"
+#include "settings/Keybinds.hpp"
+#include "settings/Settings.hpp"
 #include "ui/Widgets.hpp"
+#include "ui/pages/CabinLayoutPanel.hpp"
+#include "util/Loc.hpp"
+#include "util/Strings.hpp"
 
 #include <algorithm>
 #include <cmath>
