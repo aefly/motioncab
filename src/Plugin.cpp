@@ -198,6 +198,10 @@ void OnUnload() {
   }
   // Cabin Walk's position is part of the offset removed below.
   PluginContext &ctx = Context();
+  // Before Cabin Walk puts the truck's own limits back: the ones kept here
+  // are whatever was live last frame, the walk's while the player is up.
+  if (ctx.core && ctx.core->camera)
+    ctx.camera_rig.RestoreRotationLimits(ctx.core->camera);
   if (ctx.cabin_walk)
     ctx.cabin_walk->Shutdown(ctx.core ? ctx.core->camera : nullptr);
   ctx.cabin_walk_sounds.Shutdown(ctx.core ? ctx.core->sound : nullptr);
@@ -382,8 +386,12 @@ void OnUpdate() {
         ctx.cabin_audio->UpdatePaused();
       // "Paused" covers every native menu, F4's seat/FOV overlay included,
       // which still reports the interior camera: the effects would keep
-      // moving behind it otherwise.
-      ctx.was_interior_last_frame = false;
+      // moving behind it otherwise. They pick up where they were once it
+      // resumes: resetting them then snapped the view to neutral and ended
+      // the toggled looks. In case the game put the head back meanwhile, the
+      // rotation is checked as on a return to the cabin.
+      if (ctx.was_interior_last_frame)
+        ctx.camera_rig.OnInteriorEntered();
       ctx.has_last_update_time = false;
       return;
     }
