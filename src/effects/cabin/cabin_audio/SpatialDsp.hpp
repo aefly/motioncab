@@ -19,6 +19,9 @@ struct SpatialMix {
   // the lowpass on the way there (the head's shadow, the ear's back).
   float gain[kSpeakers][2] = {{1.0f, 0.0f}, {0.0f, 1.0f}};
   float cutoff_hz[kSpeakers][2] = {{kOpenHz, kOpenHz}, {kOpenHz, kOpenHz}};
+  // A steeper, slightly resonant lowpass on each speaker before the ears:
+  // the cabin's walls, heard from outside.
+  float wall_hz[kSpeakers] = {kOpenHz, kOpenHz};
 };
 
 // Levels in a straight line, cutoffs in log space, as hearing goes.
@@ -58,11 +61,16 @@ private:
   std::atomic<float> gain_[SpatialMix::kSpeakers][2];
   // One-pole lowpass coefficients, 1 for none.
   std::atomic<float> coefficient_[SpatialMix::kSpeakers][2];
+  // The wall's state variable filter (a1, a2, a3) and how much of it is
+  // heard, 0 for none.
+  std::atomic<float> wall_[SpatialMix::kSpeakers][3];
+  std::atomic<float> wall_wet_[SpatialMix::kSpeakers];
   std::atomic<float> peak_{0.0f};
 
   // Mixer thread only.
   float current_gain_[SpatialMix::kSpeakers][2] = {};
   float state_[SpatialMix::kSpeakers][2] = {};
+  float wall_state_[SpatialMix::kSpeakers][2] = {};
   bool started_ = false;
 };
 

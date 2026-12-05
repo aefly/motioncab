@@ -47,9 +47,13 @@ constexpr float kBackAttenuation = 0.5f; // behind, muffle at 100%
 constexpr float kMinDistanceGain = 0.2f;
 
 // Outside the cabin, at 100%: through its walls, quieter, dull, and the two
-// sides run together.
-constexpr float kOutsideGain = 0.35f;
-constexpr float kOutsideCutoffHz = 500.0f;
+// sides run together. The walls cut steeply (the ear's one-pole lowpass on
+// top of their own two-pole one, 18 dB per octave), leaving the bass and
+// its thump but no words: a single one-pole let too much of the highs
+// through to sound like a closed cabin.
+constexpr float kOutsideGain = 0.45f;
+constexpr float kOutsideCutoffHz = 400.0f;
+constexpr float kOutsideWallHz = 200.0f;
 constexpr float kOutsideFarEar = 0.7f;
 constexpr float kOutsideBlend = 0.3f;
 
@@ -521,9 +525,14 @@ SpatialMix CabinAudioEffect::OutsideMix() const {
   const float amount = Percent(outside_);
   const float blend = kOutsideBlend * amount;
   const float level = math::Lerp(1.0f, kOutsideGain, amount);
-  const float cutoff = LogLerp(kOpenHz, kOutsideCutoffHz, amount);
+  // Eased out: the cutoffs glide in log space from 22 kHz, so in a straight
+  // line 70% still cut around 800 Hz, the words coming through.
+  const float dull = 1.0f - (1.0f - amount) * (1.0f - amount);
+  const float cutoff = LogLerp(kOpenHz, kOutsideCutoffHz, dull);
+  const float wall = LogLerp(kOpenHz, kOutsideWallHz, dull);
   SpatialMix mix;
   for (int s = 0; s < SpatialMix::kSpeakers; ++s) {
+    mix.wall_hz[s] = wall;
     mix.feed[s][s] = 1.0f - blend;
     mix.feed[s][1 - s] = blend;
     mix.gain[s][s] = level;

@@ -190,7 +190,7 @@ tuned, copy that truck's settings from the **Settings** tab's list.
 | `reverb`                     | 50      | How much the cabin's walls and windshield reflect the radio.                                                                           |
 | `room_size`                  | 350     | How long the cabin's reflections last.                                                                                                 |
 | `duck`                       | 70      | How much the radio quiets while the GPS voice speaks, as in a navigation app.                                                          |
-| `outside`                    | 70      | How muffled the radio sounds from outside the cabin, in the exterior views.                                                            |
+| `outside`                    | 40      | How muffled the radio sounds from outside the cabin, in the exterior views.                                                            |
 | `width`                      | 60      | How much louder the ear facing a speaker hears it than the other ear.                                                                  |
 | `head_shadow`                | 60      | How dull a speaker sounds to the ear turned away from it, as your head shades it.                                                      |
 | `muffle`                     | 50      | How dull and quiet the radio gets once it's behind you.                                                                                |

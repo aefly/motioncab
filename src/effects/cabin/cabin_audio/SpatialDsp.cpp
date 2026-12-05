@@ -15,6 +15,9 @@ namespace {
 // FMOD_PLUGIN_SDK_VERSION, the same through FMOD 2.x.
 constexpr unsigned kPluginSdkVersion = 110;
 constexpr float kCenterShare = 0.70710678f; // a center channel, in each ear
+// The walls let a little more through around their cutoff, the cabin's own
+// boom (about +3 dB).
+constexpr float kWallQ = 1.4f;
 
 // The start of FMOD_DSP_STATE, the same in every 2.x.
 struct DspState {
@@ -124,6 +127,7 @@ SpatialMix Lerp(const SpatialMix &from, const SpatialMix &to, float t) {
       mix.cutoff_hz[s][i] =
           LogLerp(from.cutoff_hz[s][i], to.cutoff_hz[s][i], t);
     }
+    mix.wall_hz[s] = LogLerp(from.wall_hz[s], to.wall_hz[s], t);
   }
   return mix;
 }
@@ -177,6 +181,20 @@ void SpatialDsp::Set(const SpatialMix &mix) {
       coefficient_[s][e].store(math::Lerp(1.0f, coefficient, filtering),
                                std::memory_order_relaxed);
     }
+    // Cytomic's state variable filter: it stays stable while its cutoff
+    // glides. Crossfaded out over the top octave too, its cutoff kept clear
+    // of Nyquist.
+    const float wall = std::clamp(mix.wall_hz[s], 20.0f, open);
+    const float g =
+        std::tan(math::kTwoPi * 0.5f * std::min(wall, 0.45f * sample_rate_) /
+                 sample_rate_);
+    const float a1 = 1.0f / (1.0f + g * (g + 1.0f / kWallQ));
+    wall_[s][0].store(a1, std::memory_order_relaxed);
+    wall_[s][1].store(g * a1, std::memory_order_relaxed);
+    wall_[s][2].store(g * g * a1, std::memory_order_relaxed);
+    wall_wet_[s].store(
+        math::SmoothStep(std::clamp(std::log2(open / wall), 0.0f, 1.0f)),
+        std::memory_order_relaxed);
   }
 }
 
@@ -184,8 +202,11 @@ void SpatialDsp::Process(const float *in, float *out, unsigned length,
                          int in_channels, int out_channels) {
   constexpr int kSpeakers = SpatialMix::kSpeakers;
   float feed[kSpeakers][2], gain[kSpeakers][2], step[kSpeakers][2],
-      coefficient[kSpeakers][2];
+      coefficient[kSpeakers][2], wall[kSpeakers][3], wall_wet[kSpeakers];
   for (int s = 0; s < kSpeakers; ++s) {
+    for (int k = 0; k < 3; ++k)
+      wall[s][k] = wall_[s][k].load(std::memory_order_relaxed);
+    wall_wet[s] = wall_wet_[s].load(std::memory_order_relaxed);
     for (int e = 0; e < 2; ++e) {
       feed[s][e] = feed_[s][e].load(std::memory_order_relaxed);
       gain[s][e] = gain_[s][e].load(std::memory_order_relaxed);
@@ -221,7 +242,18 @@ void SpatialDsp::Process(const float *in, float *out, unsigned length,
     }
     float ears[2] = {0.0f, 0.0f};
     for (int s = 0; s < kSpeakers; ++s) {
-      const float x = feed[s][0] * left + feed[s][1] * right;
+      float x = feed[s][0] * left + feed[s][1] * right;
+      if (wall_wet[s] > 0.0f) {
+        float &ic1 = wall_state_[s][0], &ic2 = wall_state_[s][1];
+        const float v3 = x - ic2;
+        const float v1 = wall[s][0] * ic1 + wall[s][1] * v3;
+        const float v2 = ic2 + wall[s][1] * ic1 + wall[s][2] * v3;
+        ic1 = 2.0f * v1 - ic1;
+        ic2 = 2.0f * v2 - ic2;
+        x = math::Lerp(x, v2, wall_wet[s]);
+      } else {
+        wall_state_[s][0] = wall_state_[s][1] = 0.0f;
+      }
       for (int e = 0; e < 2; ++e) {
         state_[s][e] += coefficient[s][e] * (x - state_[s][e]);
         current_gain_[s][e] += step[s][e];
@@ -247,6 +279,8 @@ void SpatialDsp::Process(const float *in, float *out, unsigned length,
       // Silence would leave the filters on denormals.
       if (std::fabs(state_[s][e]) < 1e-15f)
         state_[s][e] = 0.0f;
+      if (std::fabs(wall_state_[s][e]) < 1e-15f)
+        wall_state_[s][e] = 0.0f;
     }
   }
 }

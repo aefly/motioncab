@@ -140,7 +140,7 @@ inline constexpr Setting kAll[] = {
     Float("settings.cabin.cabin_audio.room_size", 350.0f, 100.0f, 1500.0f,
           "%.0f ms"),
     Float("settings.cabin.cabin_audio.duck", 70.0f, 0.0f, 100.0f, "%.0f%%"),
-    Float("settings.cabin.cabin_audio.outside", 70.0f, 0.0f, 100.0f, "%.0f%%"),
+    Float("settings.cabin.cabin_audio.outside", 40.0f, 0.0f, 100.0f, "%.0f%%"),
     Float("settings.cabin.cabin_audio.width", 60.0f, 0.0f, 100.0f, "%.0f%%"),
     Float("settings.cabin.cabin_audio.head_shadow", 60.0f, 0.0f, 100.0f,
           "%.0f%%"),
