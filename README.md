@@ -80,14 +80,15 @@ active while in the interior (cabin) camera view.
 For both **ETS2** and **ATS**, disable the following camera options
 in `Options > Gameplay`:
 
-| Setting                                | Value   |
-| -------------------------------------- | ------- |
-| Uneven surfaces simulation             | **0%**  |
-| Steering camera rotation factor        | **0%**  |
-| Steering camera rotation on reverse    | **Off** |
-| Physical camera movement               | **Off** |
-| Physical camera factor                 | **0%**  |
-| Interior camera horizon locking factor | **Off** |
+| Setting                                | Value        |
+| -------------------------------------- | ------------ |
+| Uneven surfaces simulation             | **0%**       |
+| Steering camera rotation factor        | **0%**       |
+| Steering camera rotation on reverse    | **Off**      |
+| Physical camera movement               | **Off**      |
+| Physical camera factor                 | **0%**       |
+| Interior camera horizon locking factor | **Off**      |
+| Auto camera centering delay            | **Disabled** |
 
 Disabling these settings ensures that MotionCab has full control over the camera.
 
