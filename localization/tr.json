@@ -476,8 +476,6 @@
     "truck_badge": "{name} ayarları",
     "no_truck": "Yüklü tır yok",
     "no_truck_hint": "Ayarlarını değiştirmek için bir tıra bin.",
-    "paused": "Oyun duraklatıldı",
-    "paused_hint": "Ayarları değiştirmek için oyuna devam et.",
     "trucks": {
       "section": "Ayarlanmış tırlar ({count})",
       "changed": "{count} ayar değiştirildi",

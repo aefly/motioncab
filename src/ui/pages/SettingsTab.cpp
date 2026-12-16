@@ -21,17 +21,14 @@ constexpr const char *kResetPopupId = "###confirm_reset_all";
 constexpr const char *kCopyPopupId = "###confirm_copy_truck";
 
 // The truck the settings belong to, in the brand color: every change goes to
-// it alone. Dimmed while they can't be changed.
+// it alone. Dimmed with no truck loaded.
 void DrawTruckBanner(SPF_UI_API *ui) {
-  const EditBlock block = SettingsEditBlock();
-  const bool has_truck = block == EditBlock::kNone;
-  const std::string text =
-      WithIcon(ICON_FA_TRUCK,
-               block == EditBlock::kNoTruck ? loc::Tr("ui.no_truck")
-               : block == EditBlock::kPaused
-                   ? loc::Tr("ui.paused")
-                   : loc::Tr("ui.truck_badge",
-                             {{"name", truck_settings::CurrentTruckName()}}));
+  const bool has_truck = truck_settings::HasTruck();
+  const std::string text = WithIcon(
+      ICON_FA_TRUCK,
+      has_truck ? loc::Tr("ui.truck_badge",
+                          {{"name", truck_settings::CurrentTruckName()}})
+                : loc::Tr("ui.no_truck"));
 
   float x = 0.0f, y = 0.0f, avail_x = 0.0f, avail_y = 0.0f;
   ui->UI_GetCursorScreenPos(&x, &y);
@@ -135,7 +132,7 @@ void DrawTunedTrucks(SPF_UI_API *ui) {
   // ID and never match the one drawn below.
   const truck_settings::TunedTruck *to_reset = nullptr;
   const truck_settings::TunedTruck *to_copy = nullptr;
-  const bool blocked = SettingsEditBlock() != EditBlock::kNone;
+  const bool has_truck = truck_settings::HasTruck();
   for (size_t i = 0; i < trucks.size(); ++i) {
     const truck_settings::TunedTruck &truck = trucks[i];
     const bool current = truck.key == truck_settings::CurrentTruckKey();
@@ -152,11 +149,11 @@ void DrawTunedTrucks(SPF_UI_API *ui) {
         loc::Tr("ui.trucks.changed", {{"count", std::to_string(truck.changed)}})
             .c_str());
     ui->UI_PushID_Int(static_cast<int>(i));
-    // Copies into the truck being driven, so not from itself, nor while its
-    // settings can't be changed.
+    // Copies into the truck being driven, so not from itself, nor without
+    // one.
     ui->UI_TableSetColumnIndex(2);
     if (!current) {
-      ui->UI_BeginDisabled(blocked);
+      ui->UI_BeginDisabled(!has_truck);
       PushRowButtonStyle(ui);
       if (ui->UI_SmallButton(ICON_FA_COPY))
         to_copy = &truck;
@@ -165,9 +162,9 @@ void DrawTunedTrucks(SPF_UI_API *ui) {
       ui->UI_SetItemTooltip(loc::Tr("ui.trucks.copy_tip"));
     }
     ui->UI_TableSetColumnIndex(3);
-    // Like the reset below, not while the settings can't be changed: the
-    // main menu has no truck, so none of the rows is the current one.
-    ui->UI_BeginDisabled(blocked);
+    // Like the reset below, not without a truck: none of the rows is the
+    // current one then.
+    ui->UI_BeginDisabled(!has_truck);
     PushRowButtonStyle(ui);
     if (ui->UI_SmallButton(ICON_FA_ARROW_ROTATE_LEFT))
       to_reset = &truck;
@@ -186,7 +183,7 @@ void DrawTunedTrucks(SPF_UI_API *ui) {
 // Greyed out with the effect pages, when there's no truck to reset.
 void DrawResetSection(SPF_UI_API *ui) {
   DrawSectionTitle(ui, loc::Tr("ui.reset.section"));
-  ui->UI_BeginDisabled(SettingsEditBlock() != EditBlock::kNone);
+  ui->UI_BeginDisabled(!truck_settings::HasTruck());
   const std::string reset_label =
       WithIcon(ICON_FA_ARROW_ROTATE_LEFT, loc::Tr("ui.reset.button")) +
       "###reset_all";

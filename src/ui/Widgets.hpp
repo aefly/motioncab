@@ -57,11 +57,6 @@ void DrawSectionTitle(SPF_UI_API *ui, const char *title);
 // running off it.
 void DrawWrappedHint(SPF_UI_API *ui, const char *text);
 
-// Why the settings can't be changed right now: they belong to the truck being
-// driven, so not in the main menu, nor behind the pause menu.
-enum class EditBlock { kNone, kNoTruck, kPaused };
-EditBlock SettingsEditBlock();
-
 // The orange "*" after the item before it: a setting changed from its
 // default.
 void DrawModifiedMark(SPF_UI_API *ui, const char *tooltip = nullptr);

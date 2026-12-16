@@ -476,8 +476,6 @@
     "truck_badge": "Nastavení: {name}",
     "no_truck": "Není načten žádný tahač",
     "no_truck_hint": "Nastup do tahače, abys mohl změnit jeho nastavení.",
-    "paused": "Hra pozastavena",
-    "paused_hint": "Pro změnu nastavení pokračuj ve hře.",
     "trucks": {
       "section": "Nastavené tahače ({count})",
       "changed": "Změněná nastavení: {count}",

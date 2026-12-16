@@ -476,8 +476,6 @@
     "truck_badge": "{name} の設定",
     "no_truck": "トラックが読み込まれていません",
     "no_truck_hint": "設定を変更するにはトラックに乗ってください。",
-    "paused": "ゲーム一時停止中",
-    "paused_hint": "設定を変更するにはゲームを再開してください。",
     "trucks": {
       "section": "設定済みのトラック ({count})",
       "changed": "{count} 件の設定を変更",

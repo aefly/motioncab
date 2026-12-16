@@ -57,8 +57,7 @@ struct PluginContext {
   // truck.
   std::string truck_identity;
   bool was_interior_last_frame = false;
-  // Any native menu, the pause menu included: the Quick Settings window
-  // doesn't take changes then.
+  // Any native menu, the pause menu included.
   bool game_paused = false;
 
   std::chrono::steady_clock::time_point last_update_time{};

@@ -476,8 +476,6 @@
     "truck_badge": "Ustawienia: {name}",
     "no_truck": "Nie wczytano ciężarówki",
     "no_truck_hint": "Wsiądź do ciężarówki, aby zmienić jej ustawienia.",
-    "paused": "Gra wstrzymana",
-    "paused_hint": "Wznów grę, aby zmienić ustawienia.",
     "trucks": {
       "section": "Ustawione ciężarówki ({count})",
       "changed": "Zmienione ustawienia: {count}",

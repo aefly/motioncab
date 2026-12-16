@@ -476,8 +476,6 @@
     "truck_badge": "Impostazioni di {name}",
     "no_truck": "Nessun camion caricato",
     "no_truck_hint": "Sali su un camion per cambiarne le impostazioni.",
-    "paused": "Gioco in pausa",
-    "paused_hint": "Riprendi la partita per modificare le impostazioni.",
     "trucks": {
       "section": "Camion regolati ({count})",
       "changed": "{count} impostazioni modificate",

@@ -476,8 +476,6 @@
     "truck_badge": "Instellingen van {name}",
     "no_truck": "Geen truck geladen",
     "no_truck_hint": "Stap in een truck om de instellingen ervan te wijzigen.",
-    "paused": "Spel gepauzeerd",
-    "paused_hint": "Hervat het spel om de instellingen te wijzigen.",
     "trucks": {
       "section": "Ingestelde trucks ({count})",
       "changed": "{count} instellingen gewijzigd",

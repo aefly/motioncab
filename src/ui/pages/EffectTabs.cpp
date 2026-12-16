@@ -228,8 +228,11 @@ void DrawCabinAudioTest(SPF_UI_API *ui) {
   const std::string label =
       WithIcon(ICON_FA_PLAY, loc::Tr("ui.cabin_audio.test_voice")) +
       "###cabin_audio_test_voice";
+  // It only plays with the game running.
+  ui->UI_BeginDisabled(Context().game_paused);
   if (MutedButton(ui, label.c_str()))
     radio->RequestTestVoice();
+  ui->UI_EndDisabled();
   if (ui->UI_IsItemHovered(SPF_HOVERED_FLAG_NONE))
     ui->UI_SetTooltip(loc::Tr("ui.cabin_audio.test_voice_hint"));
   if (radio->test_voice_missing())

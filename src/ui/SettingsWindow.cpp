@@ -202,16 +202,14 @@ void FitWindowSize(SPF_UI_API *ui, const TabMetrics &m) {
   ui->UI_SetWindowSize(target_w, target_h, SPF_COND_ALWAYS);
 }
 
-// Settings are per truck, so with none being driven there's nowhere for a
-// change to go: the effects are shown greyed out.
+// Settings are per truck, so with none loaded (the profile menu) there's
+// nowhere for a change to go: the effects are shown greyed out.
 template <typename Draw>
 float DrawEditableWithTruck(SPF_UI_API *ui, Draw draw) {
-  const EditBlock block = SettingsEditBlock();
-  if (block == EditBlock::kNoTruck)
+  const bool has_truck = truck_settings::HasTruck();
+  if (!has_truck)
     DrawWrappedHint(ui, loc::Tr("ui.no_truck_hint"));
-  else if (block == EditBlock::kPaused)
-    DrawWrappedHint(ui, loc::Tr("ui.paused_hint"));
-  ui->UI_BeginDisabled(block != EditBlock::kNone);
+  ui->UI_BeginDisabled(!has_truck);
   const float folded_h = draw();
   ui->UI_EndDisabled();
   return folded_h;

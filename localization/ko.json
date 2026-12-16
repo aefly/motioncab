@@ -476,8 +476,6 @@
     "truck_badge": "{name} 설정",
     "no_truck": "불러온 트럭 없음",
     "no_truck_hint": "설정을 변경하려면 트럭에 탑승하세요.",
-    "paused": "게임 일시 정지됨",
-    "paused_hint": "설정을 변경하려면 게임을 재개하세요.",
     "trucks": {
       "section": "설정된 트럭 ({count})",
       "changed": "설정 {count}개 변경됨",

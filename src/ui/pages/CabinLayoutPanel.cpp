@@ -233,7 +233,9 @@ void DrawCabinLayoutPanel(SPF_UI_API *ui) {
     return;
   }
 
+  ui->UI_BeginDisabled(ctx.game_paused);
   DrawValues(ui, *walk);
+  ui->UI_EndDisabled();
 }
 
 } // namespace motioncab::ui

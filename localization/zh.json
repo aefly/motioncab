@@ -476,8 +476,6 @@
     "truck_badge": "{name} 的设置",
     "no_truck": "未加载卡车",
     "no_truck_hint": "进入一辆卡车以更改它的设置。",
-    "paused": "游戏已暂停",
-    "paused_hint": "继续游戏以更改设置。",
     "trucks": {
       "section": "已设置的卡车 ({count})",
       "changed": "已更改 {count} 项设置",

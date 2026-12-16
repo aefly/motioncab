@@ -476,8 +476,6 @@
     "truck_badge": "{name} settings",
     "no_truck": "No truck loaded",
     "no_truck_hint": "Get in a truck to change its settings.",
-    "paused": "Game paused",
-    "paused_hint": "Resume the game to change the settings.",
     "trucks": {
       "section": "Tuned trucks ({count})",
       "changed": "{count} settings changed",

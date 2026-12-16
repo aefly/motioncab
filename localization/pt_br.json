@@ -476,8 +476,6 @@
     "truck_badge": "Configurações de {name}",
     "no_truck": "Nenhum caminhão carregado",
     "no_truck_hint": "Entre em um caminhão para alterar as configurações dele.",
-    "paused": "Jogo pausado",
-    "paused_hint": "Retome o jogo para alterar as configurações.",
     "trucks": {
       "section": "Caminhões ajustados ({count})",
       "changed": "{count} configurações alteradas",
