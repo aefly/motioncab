@@ -612,6 +612,19 @@
       "test_voice": "播放一句 GPS 语音",
       "test_voice_hint": "播放游戏中的一句 GPS 语音，每次不同，无需驾驶即可调整语音。",
       "test_voice_missing": "在游戏声音中未找到 GPS 语音。"
+    },
+    "game_settings": {
+      "title": "需要更改的游戏设置",
+      "hint": "以下视角选项会干扰 MotionCab 的效果。请在游戏的“选项 > 游戏设置”中设置：",
+      "dismiss": "不再显示",
+      "disabled": "已禁用",
+      "uneven_surfaces": "凹凸路面模拟",
+      "steering_factor": "视角转动系数",
+      "steering_reverse": "反向转动视角",
+      "physical_movement": "物理视角移动",
+      "physical_factor": "物理视角移动系数",
+      "horizon_lock": "舱内视角水平锁系数",
+      "auto_center": "自动视角回中延时"
     }
   }
 }

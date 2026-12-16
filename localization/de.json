@@ -612,6 +612,19 @@
       "test_voice": "GPS-Ansage abspielen",
       "test_voice_hint": "Spielt eine der GPS-Ansagen des Spiels ab, jedes Mal eine andere, um die Stimme ohne Fahren einzustellen.",
       "test_voice_missing": "Keine GPS-Stimme in den Sounds des Spiels gefunden."
+    },
+    "game_settings": {
+      "title": "Zu ändernde Spieleinstellungen",
+      "hint": "Diese Kameraoptionen stören die Effekte von MotionCab. Stelle im Spiel unter Optionen > Gameplay ein:",
+      "dismiss": "Nicht mehr anzeigen",
+      "disabled": "Deaktiviert",
+      "uneven_surfaces": "Simulation unebener Oberflächen",
+      "steering_factor": "Rotationsfaktor Lenkungskamera",
+      "steering_reverse": "Rotation der Lenkungskamera bei Rückwärtsfahrt",
+      "physical_movement": "Physikalisch beeinflusste Kamerabewegung",
+      "physical_factor": "Faktor der physikalisch beeinflussten Kamerabewegung",
+      "horizon_lock": "Innenkamera-Horizontfokusfaktor",
+      "auto_center": "Automatische Kamerazentrierungs-Verzögerung"
     }
   }
 }

@@ -82,11 +82,11 @@ in `Options > Gameplay`:
 
 | Setting                                | Value        |
 | -------------------------------------- | ------------ |
-| Uneven surfaces simulation             | **0%**       |
+| Uneven surface simulation              | **0%**       |
 | Steering camera rotation factor        | **0%**       |
 | Steering camera rotation on reverse    | **Off**      |
 | Physical camera movement               | **Off**      |
-| Physical camera factor                 | **0%**       |
+| Physical camera movement factor        | **0%**       |
 | Interior camera horizon locking factor | **Off**      |
 | Auto camera centering delay            | **Disabled** |
 
@@ -251,6 +251,7 @@ game's `plugins/spfPlugins/MotionCab/`.
 │   │   └── Keybinds.hpp              Keybind action names and key polling helpers
 │   ├── game/
 │   │   ├── CameraRig.cpp / .hpp      Writes the effects' offset into the interior camera
+│   │   ├── GameSettings.cpp / .hpp   The game's camera options to turn off, read through SPF
 │   │   └── Telemetry.hpp             Telemetry readings shared by effects
 │   ├── util/
 │   │   ├── Loc.cpp / .hpp            Translated string lookup (loc::Tr)

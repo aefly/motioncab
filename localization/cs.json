@@ -612,6 +612,19 @@
       "test_voice": "Přehrát hlášku GPS",
       "test_voice_hint": "Přehraje jednu z hlášek GPS ze hry, pokaždé jinou, abys mohl hlas doladit bez jízdy.",
       "test_voice_missing": "Ve zvucích hry nebyl nalezen žádný hlas GPS."
+    },
+    "game_settings": {
+      "title": "Nastavení hry ke změně",
+      "hint": "Tyto možnosti kamery narušují efekty MotionCab. Ve hře v Nastavení > Hra nastav:",
+      "dismiss": "Příště nezobrazovat",
+      "disabled": "Vypnuto",
+      "uneven_surfaces": "Simulace nerovného povrchu",
+      "steering_factor": "Rozsah otáčení kamery při zatáčení",
+      "steering_reverse": "Otáčení kamery při couvání",
+      "physical_movement": "Fyzický pohyb kamery",
+      "physical_factor": "Činitel fyzického pohybu kamery",
+      "horizon_lock": "Činitel vyrovnávání horizontu vnitřní kamery",
+      "auto_center": "Prodleva automatického centrování kamery"
     }
   }
 }

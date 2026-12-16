@@ -612,6 +612,19 @@
       "test_voice": "GPS cümlesi çal",
       "test_voice_hint": "Sesi sürmeden ayarlamak için oyunun GPS cümlelerinden birini, her seferinde farklı birini çalar.",
       "test_voice_missing": "Oyunun seslerinde GPS sesi bulunamadı."
+    },
+    "game_settings": {
+      "title": "Değiştirilecek oyun ayarları",
+      "hint": "Bu kamera seçenekleri MotionCab efektlerini engelliyor. Oyunda Seçenekler > Oynanış bölümünde şunları ayarlayın:",
+      "dismiss": "Bir daha gösterme",
+      "disabled": "Devre dışı",
+      "uneven_surfaces": "Bozuk zemin simülasyonu",
+      "steering_factor": "Direksiyon takipli kamera dönüşü çarpanı",
+      "steering_reverse": "Direksiyon takipli kamera dönüşü (geri vites)",
+      "physical_movement": "Fiziksel kamera hareketi",
+      "physical_factor": "Fiziksel kamera hareketi çarpanı",
+      "horizon_lock": "İç mekân kamerası ufuk kilitleme çarpanı",
+      "auto_center": "Otomatik kamera ortalama gecikmesi"
     }
   }
 }

@@ -612,6 +612,19 @@
       "test_voice": "Play a GPS line",
       "test_voice_hint": "Plays one of the game's GPS lines, to tune the voice without driving.",
       "test_voice_missing": "No GPS voice found in the game's sounds."
+    },
+    "game_settings": {
+      "title": "Game settings to change",
+      "hint": "These camera options get in the way of MotionCab's effects. In the game's Options > Gameplay, set:",
+      "dismiss": "Don't Show Again",
+      "disabled": "Disabled",
+      "uneven_surfaces": "Uneven surface simulation",
+      "steering_factor": "Steering camera rotation factor",
+      "steering_reverse": "Steering camera rotation on reverse",
+      "physical_movement": "Physical camera movement",
+      "physical_factor": "Physical camera movement factor",
+      "horizon_lock": "Interior camera horizon locking factor",
+      "auto_center": "Auto camera centering delay"
     }
   }
 }

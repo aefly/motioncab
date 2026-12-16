@@ -83,6 +83,7 @@ set(PLUGIN_SOURCES
     "src/effects/road/SpeedShakeEffect.cpp"
     "src/effects/road/SuspensionEffect.cpp"
     "src/game/CameraRig.cpp"
+    "src/game/GameSettings.cpp"
     "src/settings/Settings.cpp"
     "src/settings/TruckSettings.cpp"
     "src/ui/OpenUrl.cpp"

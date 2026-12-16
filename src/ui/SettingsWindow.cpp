@@ -2,6 +2,7 @@
 
 #include "SPF_Icons.h"
 #include "core/PluginContext.hpp"
+#include "game/GameSettings.hpp"
 #include "settings/TruckSettings.hpp"
 #include "ui/Widgets.hpp"
 #include "ui/pages/AboutTab.hpp"
@@ -202,6 +203,67 @@ void FitWindowSize(SPF_UI_API *ui, const TabMetrics &m) {
   ui->UI_SetWindowSize(target_w, target_h, SPF_COND_ALWAYS);
 }
 
+// Above the tabs, whichever is open: the game's camera options that get in
+// the way of the effects. Only with a truck loaded: the game holds default
+// values until a profile is.
+void DrawGameSettingsWarning(SPF_UI_API *ui) {
+  if (!truck_settings::HasTruck())
+    return;
+  const auto &warnings = game_settings::Warnings(Context());
+  if (warnings.empty())
+    return;
+
+  float x = 0.0f, y = 0.0f, avail_x = 0.0f, avail_y = 0.0f;
+  ui->UI_GetCursorScreenPos(&x, &y);
+  ui->UI_GetContentRegionAvail(&avail_x, &avail_y);
+  const float pad = Px(ui, 8.0f);
+
+  // The background goes below the text, but its height is only known once
+  // the text is wrapped.
+  const SPF_DrawList_Handle dl = ui->UI_GetWindowDrawList();
+  ui->UI_DrawList_ChannelsSplit(dl, 2);
+  ui->UI_DrawList_ChannelsSetCurrent(dl, 1);
+  ui->UI_SetCursorScreenPos(x + pad, y + pad);
+  const float wrap_x = ui->UI_GetCursorPosX() + avail_x - pad * 2.0f;
+  ui->UI_BeginGroup();
+  ui->UI_PushTextWrapPos(wrap_x);
+  ui->UI_TextColored(
+      1.0f, 0.6f, 0.0f, 1.0f,
+      WithIcon(ICON_FA_TRIANGLE_EXCLAMATION, loc::Tr("ui.game_settings.title"))
+          .c_str());
+  ui->UI_TextUnformatted(loc::Tr("ui.game_settings.hint"));
+  for (const game_settings::Option *option : warnings) {
+    const std::string row =
+        std::string("- ") + loc::Tr(option->title_key) + ": " +
+        (option->percent ? "0%" : loc::Tr("ui.game_settings.disabled"));
+    ui->UI_TextUnformatted(row.c_str());
+  }
+  ui->UI_PopTextWrapPos();
+  const std::string dismiss_label =
+      WithIcon(ICON_FA_EYE_SLASH, loc::Tr("ui.game_settings.dismiss")) +
+      "###dismiss_warnings";
+  const bool dismissed = MutedButton(ui, dismiss_label.c_str());
+  ui->UI_EndGroup();
+
+  float min_x = 0.0f, min_y = 0.0f, max_x = 0.0f, max_y = 0.0f;
+  ui->UI_GetItemRectMin(&min_x, &min_y);
+  ui->UI_GetItemRectMax(&max_x, &max_y);
+  const float h = max_y + pad - y;
+  ui->UI_DrawList_ChannelsSetCurrent(dl, 0);
+  ui->UI_DrawList_AddRectFilled(
+      dl, x, y, x + avail_x, y + h,
+      ui->UI_ColorConvertFloat4ToU32(1.0f, 0.6f, 0.0f, 0.12f), Px(ui, 4.0f),
+      SPF_DRAW_FLAG_NONE);
+  ui->UI_DrawList_ChannelsMerge(dl);
+  // Takes the whole background's height in the layout.
+  ui->UI_SetCursorScreenPos(x, y);
+  ui->UI_Dummy(avail_x, h);
+  ui->UI_Spacing();
+
+  if (dismissed)
+    game_settings::DismissWarnings(Context());
+}
+
 // Settings are per truck, so with none loaded (the profile menu) there's
 // nowhere for a change to go: the effects are shown greyed out.
 template <typename Draw>
@@ -289,6 +351,7 @@ void DrawSettingsWindow(SPF_UI_API *ui, void * /*user_data*/) {
 
   const bool searching = DrawSearchBar(ui);
   ui->UI_Spacing();
+  DrawGameSettingsWarning(ui);
 
   const TabMetrics tab_metrics = MeasureTabs(ui);
   FitWindowSize(ui, tab_metrics);

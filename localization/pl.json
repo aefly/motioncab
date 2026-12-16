@@ -612,6 +612,19 @@
       "test_voice": "Odtwórz komunikat GPS",
       "test_voice_hint": "Odtwarza jeden z komunikatów GPS z gry, za każdym razem inny, aby dostroić głos bez jazdy.",
       "test_voice_missing": "Nie znaleziono głosu GPS w dźwiękach gry."
+    },
+    "game_settings": {
+      "title": "Ustawienia gry do zmiany",
+      "hint": "Te opcje kamery zakłócają efekty MotionCab. W grze, w Opcje > Rozgrywka, ustaw:",
+      "dismiss": "Nie pokazuj ponownie",
+      "disabled": "Wyłączone",
+      "uneven_surfaces": "Symulacja nierównej powierzchni",
+      "steering_factor": "Siła korekcji kamery",
+      "steering_reverse": "Korekcja kamery w kierunku jazdy podczas cofania",
+      "physical_movement": "Fizyczny ruch kamery",
+      "physical_factor": "Mnożnik ruchu kamery",
+      "horizon_lock": "Współczynnik blokowania horyzontu kamery wewnętrznej",
+      "auto_center": "Opóźnienie automatycznego centrowania kamery"
     }
   }
 }

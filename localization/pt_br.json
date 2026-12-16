@@ -612,6 +612,19 @@
       "test_voice": "Tocar uma frase do GPS",
       "test_voice_hint": "Toca uma das frases do GPS do jogo, uma diferente a cada vez, para ajustar a voz sem dirigir.",
       "test_voice_missing": "Nenhuma voz do GPS encontrada nos sons do jogo."
+    },
+    "game_settings": {
+      "title": "Configurações do jogo a alterar",
+      "hint": "Estas opções de câmera atrapalham os efeitos do MotionCab. Em Opções > Jogo, dentro do jogo, defina:",
+      "dismiss": "Não mostrar novamente",
+      "disabled": "Desativado",
+      "uneven_surfaces": "Simulação de superfície irregular",
+      "steering_factor": "Fator de rotação da câmera interna",
+      "steering_reverse": "Rotação da câmera interna em marcha à ré",
+      "physical_movement": "Movimento da câmera interna baseado na física",
+      "physical_factor": "Fator de movimento da câmera interna",
+      "horizon_lock": "Fator de bloqueio do horizonte na câmera interna",
+      "auto_center": "Atraso da centralização automática da câmera"
     }
   }
 }

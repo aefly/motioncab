@@ -612,6 +612,19 @@
       "test_voice": "GPSの音声を再生",
       "test_voice_hint": "ゲームのGPS音声を毎回違うものを1つ再生し、運転せずに音声を調整できます。",
       "test_voice_missing": "ゲームのサウンドにGPS音声が見つかりません。"
+    },
+    "game_settings": {
+      "title": "変更が必要なゲーム設定",
+      "hint": "以下のカメラ設定は MotionCab のエフェクトを妨げます。ゲームの「オプション > ゲームプレイ」で次のように設定してください：",
+      "dismiss": "今後表示しない",
+      "disabled": "無効",
+      "uneven_surfaces": "路面の凹凸シミュレーション",
+      "steering_factor": "ステアリングカメラの回転率",
+      "steering_reverse": "ステアリングカメラ ローテーション (後退時)",
+      "physical_movement": "物理的なカメラ動作",
+      "physical_factor": "物理的なカメラ動作の強さ",
+      "horizon_lock": "インテリア視点カメラの水平ロック係数",
+      "auto_center": "自動カメラセンタリングの遅延"
     }
   }
 }

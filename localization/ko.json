@@ -612,6 +612,19 @@
       "test_voice": "GPS 안내 재생",
       "test_voice_hint": "운전하지 않고 음성을 조정할 수 있도록 게임의 GPS 안내 중 하나를 매번 다르게 재생합니다.",
       "test_voice_missing": "게임 사운드에서 GPS 음성을 찾을 수 없습니다."
+    },
+    "game_settings": {
+      "title": "변경해야 할 게임 설정",
+      "hint": "다음 카메라 옵션은 MotionCab 효과를 방해합니다. 게임의 옵션 > 게임 플레이에서 다음과 같이 설정하세요:",
+      "dismiss": "다시 표시하지 않기",
+      "disabled": "사용하지 않음",
+      "uneven_surfaces": "울퉁불퉁한 도로 표면 구현 빈도",
+      "steering_factor": "스티어링 카메라 회전계수",
+      "steering_reverse": "후진 시 스티어링 카메라 회전",
+      "physical_movement": "물리적인 카메라 움직임",
+      "physical_factor": "물리적인 카메라 움직임 양",
+      "horizon_lock": "인테리어 카메라 수평 잠금",
+      "auto_center": "자동 카메라 센터링 딜레이"
     }
   }
 }
