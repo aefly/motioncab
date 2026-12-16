@@ -19,7 +19,7 @@ struct Setting {
   float min = 0.0f;
   float max = 0.0f;
   const char *format = nullptr;
-  // Stored in km/h, shown in the language's unit (km/h or mph).
+  // Stored in km/h, shown in the game's unit (km/h or mph).
   bool is_speed = false;
 
   constexpr bool default_bool() const { return default_value != 0.0f; }

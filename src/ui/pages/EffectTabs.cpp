@@ -2,6 +2,7 @@
 
 #include "SPF_Icons.h"
 #include "core/PluginContext.hpp"
+#include "game/GameSettings.hpp"
 #include "settings/Conflicts.hpp"
 #include "settings/Keybinds.hpp"
 #include "settings/Settings.hpp"
@@ -167,13 +168,13 @@ void DrawSlider(SPF_UI_API *ui, SPF_Config_API *cfg, SPF_Config_Handle *h,
     cfg->Cfg_SetFloat(h, key, settings::Stored(value / display_scale));
 }
 
-// In the language's unit: English is "imperial", since British and American
-// players drive in mph.
+// In the unit the player set in the game. When it can't be read, the language
+// decides.
 void DrawSpeed(SPF_UI_API *ui, SPF_Config_API *cfg, SPF_Config_Handle *h,
                const settings::Setting &setting) {
   constexpr float kMphPerKmh = 0.621371f;
-  const bool imperial =
-      std::string_view(loc::Tr("ui.units.speed_system")) == "imperial";
+  const bool imperial = game_settings::UsesMph(Context()).value_or(
+      std::string_view(loc::Tr("ui.units.speed_system")) == "imperial");
   // The unit comes from a translation and goes into a printf format.
   std::string format = "%.0f ";
   for (const char *c = loc::Tr(imperial ? "ui.units.mph" : "ui.units.kmh"); *c;

@@ -89,4 +89,12 @@ void DismissWarnings(const PluginContext &ctx) {
   g_cache.valid = false;
 }
 
+std::optional<bool> UsesMph(const PluginContext &ctx) {
+  const SPF_GameSettings_API *api = ctx.core ? ctx.core->gameSettings : nullptr;
+  int mph = 0;
+  if (!api || !api->GSet_IsReady() || !api->GSet_GetInt("g_mph", &mph))
+    return std::nullopt;
+  return mph != 0;
+}
+
 } // namespace motioncab::game_settings
