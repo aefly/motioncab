@@ -23,7 +23,7 @@ void LinkButton(SPF_UI_API *ui, const std::string &label, float width,
 
   char tooltip[256];
   std::snprintf(tooltip, sizeof(tooltip), "%s\n%s", description, url);
-  ui->UI_SetItemTooltip(tooltip);
+  ItemTooltip(ui, tooltip);
   if (clicked)
     OpenUrl(url);
 }

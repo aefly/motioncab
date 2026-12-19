@@ -211,7 +211,7 @@ void DrawCabinAudioTest(SPF_UI_API *ui) {
     radio->RequestTestVoice();
   ui->UI_EndDisabled();
   if (ui->UI_IsItemHovered(SPF_HOVERED_FLAG_NONE))
-    ui->UI_SetTooltip(loc::Tr("ui.cabin_audio.test_voice_hint"));
+    Tooltip(ui, loc::Tr("ui.cabin_audio.test_voice_hint"));
   if (radio->test_voice_missing())
     ui->UI_TextDisabled(loc::Tr("ui.cabin_audio.test_voice_missing"));
 }
@@ -449,7 +449,7 @@ bool DrawSearchBar(SPF_UI_API *ui) {
     ui->UI_SameLine(0.0f, button_gap);
     if (MutedButton(ui, ICON_FA_XMARK "##clear_search"))
       g_search[0] = '\0';
-    ui->UI_SetItemTooltip(loc::Tr("ui.search.clear_tip"));
+    ItemTooltip(ui, loc::Tr("ui.search.clear_tip"));
   }
 
   const bool searching = !SplitSearch(g_search).empty();

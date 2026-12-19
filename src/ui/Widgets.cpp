@@ -74,6 +74,52 @@ int PushBrandRounding(SPF_UI_API *ui) {
   return 7;
 }
 
+namespace {
+
+// Popped by the caller: the tooltip's window reads them as it opens.
+void PushTooltipStyle(SPF_UI_API *ui) {
+  ui->UI_PushStyleVarVec2(SPF_STYLE_VAR_WINDOW_PADDING, Px(ui, 12.0f),
+                          Px(ui, 9.0f));
+  ui->UI_PushStyleVarFloat(SPF_STYLE_VAR_POPUP_ROUNDING, Px(ui, 6.0f));
+  ui->UI_PushStyleVarFloat(SPF_STYLE_VAR_POPUP_BORDERSIZE, 1.0f);
+  // The window's own color, but opaque, so the settings behind don't show
+  // through the text.
+  float r = 0.0f, g = 0.0f, b = 0.0f, a = 1.0f;
+  ui->UI_GetStyleColor(SPF_COLOR_WINDOW_BG, &r, &g, &b, &a);
+  ui->UI_PushStyleColor(SPF_COLOR_POPUP_BG, r, g, b, 1.0f);
+}
+
+void PopTooltipStyle(SPF_UI_API *ui) {
+  ui->UI_PopStyleColor(1);
+  ui->UI_PopStyleVar(3);
+}
+
+// SPF's own tooltips never wrap: a long description ran across the screen.
+void DrawTooltipText(SPF_UI_API *ui, const char *text) {
+  ui->UI_PushTextWrapPos(ui->UI_GetCursorPosX() + Px(ui, 320.0f));
+  ui->UI_TextUnformatted(text);
+  ui->UI_PopTextWrapPos();
+}
+
+} // namespace
+
+void Tooltip(SPF_UI_API *ui, const char *text) {
+  PushTooltipStyle(ui);
+  ui->UI_BeginTooltip();
+  DrawTooltipText(ui, text);
+  ui->UI_EndTooltip();
+  PopTooltipStyle(ui);
+}
+
+void ItemTooltip(SPF_UI_API *ui, const char *text) {
+  PushTooltipStyle(ui);
+  if (ui->UI_BeginItemTooltip()) {
+    DrawTooltipText(ui, text);
+    ui->UI_EndTooltip();
+  }
+  PopTooltipStyle(ui);
+}
+
 StepperEdit StepperFloat(SPF_UI_API *ui, const char *id, float *value,
                          float min, float max, float step, const char *format,
                          float reset_value, const char *tooltip, bool drag) {
@@ -108,7 +154,7 @@ StepperEdit StepperFloat(SPF_UI_API *ui, const char *id, float *value,
     edit = StepperEdit::kDone;
   }
   if (tooltip)
-    ui->UI_SetItemTooltip(tooltip);
+    ItemTooltip(ui, tooltip);
   ui->UI_SameLine(0.0f, gap);
   step_button(ICON_FA_PLUS "###plus", 1.0f);
   ui->UI_PopID();
@@ -162,7 +208,7 @@ bool DrawToggleCell(SPF_UI_API *ui, const char *key, bool *value,
   ui->UI_PopStyleColor(4);
   if (clicked)
     *value = !*value;
-  ui->UI_SetItemTooltip(tooltip);
+  ItemTooltip(ui, tooltip);
   return clicked;
 }
 
@@ -187,7 +233,7 @@ void DrawModifiedMark(SPF_UI_API *ui, const char *tooltip) {
   ui->UI_SameLine(0.0f, Px(ui, kModifiedMarkSpacing));
   ui->UI_TextColored(1.0f, 0.6f, 0.0f, 1.0f, "*");
   if (tooltip)
-    ui->UI_SetItemTooltip(tooltip);
+    ItemTooltip(ui, tooltip);
 }
 
 float ModifiedMarkWidth(SPF_UI_API *ui) {
@@ -224,17 +270,17 @@ void DrawKeybindButtons(SPF_UI_API *ui, const char *action) {
     if (ui->UI_Button(name[0] ? name : loc::Tr("ui.keybind.unbound"), 0.0f,
                       0.0f))
       kb->Kbind_OpenRebindPopup(ctx.keybinds_handle, action, i);
-    ui->UI_SetItemTooltip(loc::Tr("ui.keybind.rebind_tip"));
+    ItemTooltip(ui, loc::Tr("ui.keybind.rebind_tip"));
     ui->UI_SameLine(0.0f, Px(ui, 4.0f));
     if (ui->UI_Button(ICON_FA_GEAR, 0.0f, 0.0f))
       kb->Kbind_OpenBindingDetailsPopup(ctx.keybinds_handle, action, i);
-    ui->UI_SetItemTooltip(loc::Tr("ui.keybind.options_tip"));
+    ItemTooltip(ui, loc::Tr("ui.keybind.options_tip"));
     ui->UI_SameLine(0.0f, Px(ui, 12.0f));
     ui->UI_PopID();
   }
   if (ui->UI_Button(ICON_FA_PLUS "##add", 0.0f, 0.0f))
     kb->Kbind_OpenRebindPopup(ctx.keybinds_handle, action, -1);
-  ui->UI_SetItemTooltip(loc::Tr("ui.keybind.add_tip"));
+  ItemTooltip(ui, loc::Tr("ui.keybind.add_tip"));
   ui->UI_PopID();
   ui->UI_PopStyleColor(3);
 }

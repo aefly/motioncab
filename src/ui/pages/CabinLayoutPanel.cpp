@@ -129,7 +129,7 @@ void DrawUsableRow(SPF_UI_API *ui, CabinWalkEffect &walk,
   const std::string id = std::string("###usable_") + tip;
   if (ui->UI_Checkbox(id.c_str(), &usable))
     walk.SetLayout(layout);
-  ui->UI_SetItemTooltip(Tip(tip).c_str());
+  ItemTooltip(ui, Tip(tip).c_str());
 }
 
 // The aisle's steps, numbered as the player set them, whatever their order

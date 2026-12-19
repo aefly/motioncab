@@ -146,9 +146,9 @@ void DrawTunedTrucks(SPF_UI_API *ui) {
       ui->UI_TextDisabled(truck.name.c_str());
     ui->UI_TableSetColumnIndex(1);
     ui->UI_TextDisabled(std::to_string(truck.changed).c_str());
-    ui->UI_SetItemTooltip(
-        loc::Tr("ui.trucks.changed", {{"count", std::to_string(truck.changed)}})
-            .c_str());
+    ItemTooltip(ui, loc::Tr("ui.trucks.changed",
+                            {{"count", std::to_string(truck.changed)}})
+                        .c_str());
     ui->UI_PushID_Int(static_cast<int>(i));
     // Copies into the truck being driven, so not from itself, nor without
     // one.
@@ -160,7 +160,7 @@ void DrawTunedTrucks(SPF_UI_API *ui) {
         to_copy = &truck;
       ui->UI_PopStyleColor(4);
       ui->UI_EndDisabled();
-      ui->UI_SetItemTooltip(loc::Tr("ui.trucks.copy_tip"));
+      ItemTooltip(ui, loc::Tr("ui.trucks.copy_tip"));
     }
     ui->UI_TableSetColumnIndex(3);
     // Like the reset below, not without a truck: none of the rows is the
@@ -171,7 +171,7 @@ void DrawTunedTrucks(SPF_UI_API *ui) {
       to_reset = &truck;
     ui->UI_PopStyleColor(4);
     ui->UI_EndDisabled();
-    ui->UI_SetItemTooltip(loc::Tr("ui.trucks.reset_tip"));
+    ItemTooltip(ui, loc::Tr("ui.trucks.reset_tip"));
     ui->UI_PopID();
   }
   ui->UI_EndTable();
@@ -191,7 +191,7 @@ void DrawGameSettingsSection(SPF_UI_API *ui) {
   ui->UI_SameLine(0.0f, Px(ui, 4.0f));
   ui->UI_AlignTextToFramePadding();
   ui->UI_TextUnformatted(loc::Tr("ui.game_settings.managed"));
-  ui->UI_SetItemTooltip(desc);
+  ItemTooltip(ui, desc);
 }
 
 // Greyed out with the effect pages, when there's no truck to reset.

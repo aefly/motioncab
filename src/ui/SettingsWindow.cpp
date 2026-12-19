@@ -251,7 +251,7 @@ void DrawGameSettingsWarning(SPF_UI_API *ui) {
                loc::Tr("ui.game_settings.manage")) +
       "###manage_game_settings";
   const bool manage = MutedButton(ui, manage_label.c_str());
-  ui->UI_SetItemTooltip(loc::Tr("ui.game_settings.managed_desc"));
+  ItemTooltip(ui, loc::Tr("ui.game_settings.managed_desc"));
   ui->UI_SameLine(0.0f, Px(ui, 8.0f));
   const std::string dismiss_label =
       WithIcon(ICON_FA_EYE_SLASH, loc::Tr("ui.game_settings.dismiss")) +

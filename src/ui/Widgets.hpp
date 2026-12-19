@@ -28,6 +28,11 @@ int PushBrandRounding(SPF_UI_API *ui);
 // buttons.
 bool MutedButton(SPF_UI_API *ui, const char *label, float width = 0.0f);
 
+// MotionCab's tooltips, wrapped and easier to read than SPF's. ItemTooltip
+// shows while the last item is hovered, Tooltip right away.
+void ItemTooltip(SPF_UI_API *ui, const char *text);
+void Tooltip(SPF_UI_API *ui, const char *text);
+
 enum class StepperEdit {
   kNone,
   kLive, // being dragged: apply it, save once let go
