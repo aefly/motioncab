@@ -85,12 +85,17 @@ in `Options > Gameplay`:
 | Uneven surface simulation              | **0%**       |
 | Steering camera rotation factor        | **0%**       |
 | Steering camera rotation on reverse    | **Off**      |
+| Blinker camera rotation                | **Off**      |
 | Physical camera movement               | **Off**      |
 | Physical camera movement factor        | **0%**       |
 | Interior camera horizon locking factor | **Off**      |
 | Auto camera centering delay            | **Disabled** |
 
 Disabling these settings ensures that MotionCab has full control over the camera.
+
+MotionCab can also do it for you: click **Turn All Off** in its
+window, or use the switch in its **Settings** tab. Your own values aren't
+overwritten: they come back when you turn the switch off.
 
 ## Controls
 

@@ -144,6 +144,28 @@ void ShowToast(SPF_UI_API *ui, SPF_NotificationType type,
   ui->UI_ShowNotification(&params);
 }
 
+bool DrawToggleCell(SPF_UI_API *ui, const char *key, bool *value,
+                    const char *tooltip) {
+  char button_id[128];
+  std::snprintf(button_id, sizeof(button_id), "%s##%s",
+                *value ? ICON_FA_TOGGLE_ON : ICON_FA_TOGGLE_OFF, key);
+
+  ui->UI_PushStyleColor(SPF_COLOR_BUTTON, 0.0f, 0.0f, 0.0f, 0.0f);
+  ui->UI_PushStyleColor(SPF_COLOR_BUTTON_HOVERED, 0.0f, 0.0f, 0.0f, 0.0f);
+  ui->UI_PushStyleColor(SPF_COLOR_BUTTON_ACTIVE, 0.0f, 0.0f, 0.0f, 0.0f);
+  if (*value)
+    ui->UI_PushStyleColor(SPF_COLOR_TEXT, kAccentR, kAccentG, kAccentB, 1.0f);
+  else
+    ui->UI_PushStyleColor(SPF_COLOR_TEXT, 0.5f, 0.5f, 0.5f, 1.0f);
+
+  const bool clicked = ui->UI_Button(button_id, 0.0f, 0.0f);
+  ui->UI_PopStyleColor(4);
+  if (clicked)
+    *value = !*value;
+  ui->UI_SetItemTooltip(tooltip);
+  return clicked;
+}
+
 void DrawSectionTitle(SPF_UI_API *ui, const char *title) {
   float start_x = 0.0f, start_y = 0.0f, avail_x = 0.0f, avail_y = 0.0f;
   ui->UI_GetCursorScreenPos(&start_x, &start_y);

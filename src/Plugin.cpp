@@ -26,6 +26,7 @@
 #include "effects/road/RoadIrregularityEffect.hpp"
 #include "effects/road/SpeedShakeEffect.hpp"
 #include "effects/road/SuspensionEffect.hpp"
+#include "game/GameSettings.hpp"
 #include "game/Telemetry.hpp"
 #include "math/Units.hpp"
 #include "settings/Keybinds.hpp"
@@ -504,6 +505,8 @@ void OnGameWorldReady() {
   ctx.has_last_update_time = false;
   ctx.has_truck_data.store(false, std::memory_order_relaxed);
   ctx.has_controls_data.store(false, std::memory_order_relaxed);
+  // The profile is loaded by now, with the player's own values.
+  game_settings::ApplyManaged(ctx);
 }
 
 void OnWorldUnloaded() {

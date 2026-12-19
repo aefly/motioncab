@@ -129,6 +129,11 @@ bool BeginTab(SPF_UI_API *ui, const TabInfo &tab, float width,
 // measured every frame.
 float g_tab_min_h = 0.0f;
 
+// The game settings warning's height this frame, 0 when hidden. Left out of
+// g_tab_min_h: the window would grow for it and stay tall once it's gone. The
+// tab's content scrolls meanwhile.
+float g_warning_h = 0.0f;
+
 // Its own scrolling region, so expanding a section scrolls the content and
 // the tab bar stays in view. Pair with UI_EndChild.
 void BeginTabContent(SPF_UI_API *ui, std::string_view id, bool with_footer) {
@@ -152,7 +157,8 @@ float FitHeight(SPF_UI_API *ui, float region_top, float content_h,
   ui->UI_Style_GetWindowPadding(style, &pad_x, &pad_y);
   const float footer_h =
       with_footer ? ui->UI_GetTextLineHeightWithSpacing() : 0.0f;
-  return std::ceil(region_top + content_h - spacing_y + footer_h + pad_y);
+  return std::ceil(region_top - g_warning_h + content_h - spacing_y + footer_h +
+                   pad_y);
 }
 
 // `seen` must start at the window's first frame, or the starting language
@@ -239,6 +245,14 @@ void DrawGameSettingsWarning(SPF_UI_API *ui) {
     ui->UI_TextUnformatted(row.c_str());
   }
   ui->UI_PopTextWrapPos();
+  // Already managed, it turns off again what the player turned back on.
+  const std::string manage_label =
+      WithIcon(ICON_FA_WAND_MAGIC_SPARKLES,
+               loc::Tr("ui.game_settings.manage")) +
+      "###manage_game_settings";
+  const bool manage = MutedButton(ui, manage_label.c_str());
+  ui->UI_SetItemTooltip(loc::Tr("ui.game_settings.managed_desc"));
+  ui->UI_SameLine(0.0f, Px(ui, 8.0f));
   const std::string dismiss_label =
       WithIcon(ICON_FA_EYE_SLASH, loc::Tr("ui.game_settings.dismiss")) +
       "###dismiss_warnings";
@@ -262,6 +276,12 @@ void DrawGameSettingsWarning(SPF_UI_API *ui) {
 
   if (dismissed)
     game_settings::DismissWarnings(Context());
+  if (manage) {
+    game_settings::SetManaged(Context(), true);
+    if (game_settings::Warnings(Context()).empty())
+      ShowToast(ui, SPF_NOTIFICATION_SUCCESS,
+                loc::Tr("ui.game_settings.managed_toast"));
+  }
 }
 
 // Settings are per truck, so with none loaded (the profile menu) there's
@@ -351,7 +371,9 @@ void DrawSettingsWindow(SPF_UI_API *ui, void * /*user_data*/) {
 
   const bool searching = DrawSearchBar(ui);
   ui->UI_Spacing();
+  const float warning_top = ui->UI_GetCursorPosY();
   DrawGameSettingsWarning(ui);
+  g_warning_h = ui->UI_GetCursorPosY() - warning_top;
 
   const TabMetrics tab_metrics = MeasureTabs(ui);
   FitWindowSize(ui, tab_metrics);

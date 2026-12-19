@@ -50,6 +50,11 @@ std::string WithIcon(const char *icon, std::string_view text);
 void ShowToast(SPF_UI_API *ui, SPF_NotificationType type,
                const std::string &message);
 
+// A bare switch icon, its label up to the caller. The config key doubles as a
+// unique ID. True when clicked, with `value` flipped.
+bool DrawToggleCell(SPF_UI_API *ui, const char *key, bool *value,
+                    const char *tooltip);
+
 // "Reset ─────────", lighter than UI_SeparatorText's full-width bar.
 void DrawSectionTitle(SPF_UI_API *ui, const char *title);
 

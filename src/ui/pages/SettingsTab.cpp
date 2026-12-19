@@ -2,6 +2,7 @@
 
 #include "SPF_Icons.h"
 #include "core/PluginContext.hpp"
+#include "game/GameSettings.hpp"
 #include "settings/Keybinds.hpp"
 #include "settings/TruckSettings.hpp"
 #include "ui/Widgets.hpp"
@@ -180,6 +181,19 @@ void DrawTunedTrucks(SPF_UI_API *ui) {
     AskCopy(ui, to_copy->key, to_copy->name);
 }
 
+// For every truck, unlike the effects' settings.
+void DrawGameSettingsSection(SPF_UI_API *ui) {
+  DrawSectionTitle(ui, loc::Tr("ui.game_settings.section"));
+  bool managed = game_settings::IsManaged(Context());
+  const char *desc = loc::Tr("ui.game_settings.managed_desc");
+  if (DrawToggleCell(ui, "manage_game_settings", &managed, desc))
+    game_settings::SetManaged(Context(), managed);
+  ui->UI_SameLine(0.0f, Px(ui, 4.0f));
+  ui->UI_AlignTextToFramePadding();
+  ui->UI_TextUnformatted(loc::Tr("ui.game_settings.managed"));
+  ui->UI_SetItemTooltip(desc);
+}
+
 // Greyed out with the effect pages, when there's no truck to reset.
 void DrawResetSection(SPF_UI_API *ui) {
   DrawSectionTitle(ui, loc::Tr("ui.reset.section"));
@@ -240,6 +254,8 @@ void DrawSettingsTab(SPF_UI_API *ui, SPF_Config_API * /*cfg*/,
   const float field_w = std::max(Px(ui, 180.0f), label_w);
   DrawKeybindRowAt(ui, keybinds::kToggleWindow.id, toggle_label, field_w + gap);
 
+  ui->UI_Spacing();
+  DrawGameSettingsSection(ui);
   ui->UI_Spacing();
   DrawTunedTrucks(ui);
   ui->UI_Spacing();

@@ -52,30 +52,6 @@ bool IsModified(SPF_Config_API *cfg, SPF_Config_Handle *h,
          1e-4f * std::max(1.0f, std::fabs(setting.default_value));
 }
 
-// A bare icon button, for a table's value column where the label has its
-// own. The config key doubles as a unique ID.
-bool DrawToggleCell(SPF_UI_API *ui, const char *key, bool *value,
-                    const char *tooltip) {
-  char button_id[128];
-  std::snprintf(button_id, sizeof(button_id), "%s##%s",
-                *value ? ICON_FA_TOGGLE_ON : ICON_FA_TOGGLE_OFF, key);
-
-  ui->UI_PushStyleColor(SPF_COLOR_BUTTON, 0.0f, 0.0f, 0.0f, 0.0f);
-  ui->UI_PushStyleColor(SPF_COLOR_BUTTON_HOVERED, 0.0f, 0.0f, 0.0f, 0.0f);
-  ui->UI_PushStyleColor(SPF_COLOR_BUTTON_ACTIVE, 0.0f, 0.0f, 0.0f, 0.0f);
-  if (*value)
-    ui->UI_PushStyleColor(SPF_COLOR_TEXT, kAccentR, kAccentG, kAccentB, 1.0f);
-  else
-    ui->UI_PushStyleColor(SPF_COLOR_TEXT, 0.5f, 0.5f, 0.5f, 1.0f);
-
-  const bool clicked = ui->UI_Button(button_id, 0.0f, 0.0f);
-  ui->UI_PopStyleColor(4);
-  if (clicked)
-    *value = !*value;
-  ui->UI_SetItemTooltip(tooltip);
-  return clicked;
-}
-
 // Its label goes after the switch.
 bool DrawEnabled(SPF_UI_API *ui, SPF_Config_API *cfg, SPF_Config_Handle *h,
                  const settings::Setting &setting) {
