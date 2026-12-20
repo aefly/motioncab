@@ -2,6 +2,7 @@
 
 #include "SPF_Icons.h"
 #include "core/PluginContext.hpp"
+#include "game/GameKeys.hpp"
 #include "util/Loc.hpp"
 
 #include <algorithm>
@@ -9,6 +10,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <vector>
 
 namespace motioncab::ui {
 
@@ -255,6 +257,26 @@ bool KeybindUiAvailable() {
          kb->Kbind_OpenBindingDetailsPopup && kb->Kbind_GetBindingDisplayName;
 }
 
+namespace {
+
+// After a binding whose key the game uses too.
+void DrawGameKeyWarning(SPF_UI_API *ui, const char *action, int binding) {
+  const std::vector<const char *> used_for =
+      game_keys::UsedFor(Context(), action, binding);
+  if (used_for.empty())
+    return;
+  ui->UI_SameLine(0.0f, Px(ui, 6.0f));
+  ui->UI_AlignTextToFramePadding();
+  ui->UI_TextColored(1.0f, 0.6f, 0.0f, 1.0f, ICON_FA_TRIANGLE_EXCLAMATION);
+  std::string text = loc::Tr("ui.game_keys.used_for");
+  for (const char *title_key : used_for)
+    text += std::string("\n- ") + loc::Tr(title_key);
+  text += std::string("\n\n") + loc::Tr("ui.game_keys.hint");
+  ItemTooltip(ui, text.c_str());
+}
+
+} // namespace
+
 void DrawKeybindButtons(SPF_UI_API *ui, const char *action) {
   PluginContext &ctx = Context();
   SPF_KeyBinds_API *kb = ctx.core ? ctx.core->keybinds : nullptr;
@@ -275,6 +297,7 @@ void DrawKeybindButtons(SPF_UI_API *ui, const char *action) {
     if (ui->UI_Button(ICON_FA_GEAR, 0.0f, 0.0f))
       kb->Kbind_OpenBindingDetailsPopup(ctx.keybinds_handle, action, i);
     ItemTooltip(ui, loc::Tr("ui.keybind.options_tip"));
+    DrawGameKeyWarning(ui, action, i);
     ui->UI_SameLine(0.0f, Px(ui, 12.0f));
     ui->UI_PopID();
   }

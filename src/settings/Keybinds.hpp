@@ -37,7 +37,7 @@ inline constexpr Action kZoom{"ManualZoom", "zoom", "ManualZoom.zoom",
                               "keybinds.zoom", "KEY_SUBTRACT"};
 inline constexpr Action kBlindspotPeek{"BlindspotViewer", "peek",
                                        "BlindspotViewer.peek",
-                                       "keybinds.blindspot_viewer", "KEY_F10"};
+                                       "keybinds.blindspot_viewer", "KEY_ADD"};
 inline constexpr Action kToggleWindow{"UI", "toggle", "UI.toggle",
                                       "keybinds.ui_toggle", "KEY_F9"};
 inline constexpr Action kStandSit{

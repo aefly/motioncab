@@ -108,7 +108,7 @@ overwritten: they come back when you turn the switch off.
 | Glance at Right Mirror | Numpad 9    | Side Look — glance at the right mirror                                                |
 | Look Forward           | Numpad 5    | Side Look — turn back to straight ahead, ending any look                              |
 | Zoom                   | Numpad -    | Manual Zoom — zoom in                                                                 |
-| Blindspot Viewer       | F10         | Blindspot Viewer — lean forward and look up                                           |
+| Blindspot Viewer       | Numpad +    | Blindspot Viewer — lean forward and look up                                           |
 | Stand Up / Sit Down    | Page Up     | Cabin Walk — get up; tap to sit at the seat you look at, hold to go back to the wheel |
 | Walk                   | W/S/A/D     | Cabin Walk — walk forward, back and sideways while standing                           |
 | Crouch                 | C           | Cabin Walk — crouch while standing                                                    |
