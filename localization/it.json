@@ -621,7 +621,6 @@
       "manage": "Disattiva tutto",
       "managed": "Disattiva le opzioni della visuale del gioco che interferiscono",
       "managed_desc": "Disattiva le opzioni della visuale del gioco che interferiscono con gli effetti di MotionCab. I tuoi valori non vengono sovrascritti: tornano quando disattivi questa opzione.",
-      "managed_toast": "Opzioni della visuale disattivate. Puoi annullare nella scheda Impostazioni.",
       "disabled": "Disabilitato",
       "uneven_surfaces": "Simulazione superficie irregolare",
       "steering_factor": "Coefficiente rotazione visuale in sterzata",

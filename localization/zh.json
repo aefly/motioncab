@@ -621,7 +621,6 @@
       "manage": "全部关闭",
       "managed": "关闭游戏中有干扰的视角选项",
       "managed_desc": "关闭游戏中会干扰 MotionCab 效果的视角选项。你自己的数值不会被覆盖：关闭此项后即会恢复。",
-      "managed_toast": "视角选项已关闭。可在“设置”标签页中撤销。",
       "disabled": "已禁用",
       "uneven_surfaces": "凹凸路面模拟",
       "steering_factor": "视角转动系数",

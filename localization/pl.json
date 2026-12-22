@@ -621,7 +621,6 @@
       "manage": "Wyłącz wszystkie",
       "managed": "Wyłącz przeszkadzające opcje kamery w grze",
       "managed_desc": "Wyłącza opcje kamery w grze, które zakłócają efekty MotionCab. Twoje wartości nie są nadpisywane: wracają, gdy to wyłączysz.",
-      "managed_toast": "Opcje kamery wyłączone. Możesz to cofnąć w zakładce Ustawienia.",
       "disabled": "Wyłączone",
       "uneven_surfaces": "Symulacja nierównej powierzchni",
       "steering_factor": "Siła korekcji kamery",

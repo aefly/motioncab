@@ -621,7 +621,6 @@
       "manage": "Alles uitschakelen",
       "managed": "Storende camera-opties van het spel uitschakelen",
       "managed_desc": "Schakelt de camera-opties van het spel uit die de effecten van MotionCab verstoren. Je eigen waarden worden niet overschreven: ze komen terug wanneer je dit uitzet.",
-      "managed_toast": "Camera-opties uitgeschakeld. Je kunt dit ongedaan maken op het tabblad Instellingen.",
       "disabled": "Uitgeschakeld",
       "uneven_surfaces": "Simulatie van ongelijke oppervlakken",
       "steering_factor": "Camerarotatiefactor op basis van stuuruitslag",

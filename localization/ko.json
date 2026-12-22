@@ -621,7 +621,6 @@
       "manage": "모두 끄기",
       "managed": "방해되는 게임 카메라 옵션 끄기",
       "managed_desc": "MotionCab 효과를 방해하는 게임의 카메라 옵션을 끕니다. 원래 값은 덮어쓰지 않으며, 이 기능을 끄면 다시 돌아옵니다.",
-      "managed_toast": "카메라 옵션을 껐습니다. 설정 탭에서 되돌릴 수 있습니다.",
       "disabled": "사용하지 않음",
       "uneven_surfaces": "울퉁불퉁한 도로 표면 구현 빈도",
       "steering_factor": "스티어링 카메라 회전계수",

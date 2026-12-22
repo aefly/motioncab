@@ -621,7 +621,6 @@
       "manage": "Alle deaktivieren",
       "managed": "Störende Kameraoptionen des Spiels deaktivieren",
       "managed_desc": "Deaktiviert die Kameraoptionen des Spiels, die die Effekte von MotionCab stören. Deine eigenen Werte werden nicht überschrieben: Sie kommen zurück, wenn du dies ausschaltest.",
-      "managed_toast": "Kameraoptionen deaktiviert. Im Tab Einstellungen kannst du das rückgängig machen.",
       "disabled": "Deaktiviert",
       "uneven_surfaces": "Simulation unebener Oberflächen",
       "steering_factor": "Rotationsfaktor Lenkungskamera",

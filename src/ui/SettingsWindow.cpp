@@ -276,12 +276,8 @@ void DrawGameSettingsWarning(SPF_UI_API *ui) {
 
   if (dismissed)
     game_settings::DismissWarnings(Context());
-  if (manage) {
+  if (manage)
     game_settings::SetManaged(Context(), true);
-    if (game_settings::Warnings(Context()).empty())
-      ShowToast(ui, SPF_NOTIFICATION_SUCCESS,
-                loc::Tr("ui.game_settings.managed_toast"));
-  }
 }
 
 // Settings are per truck, so with none loaded (the profile menu) there's

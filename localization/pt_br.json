@@ -621,7 +621,6 @@
       "manage": "Desativar tudo",
       "managed": "Desativar as opções de câmera do jogo que atrapalham",
       "managed_desc": "Desativa as opções de câmera do jogo que atrapalham os efeitos do MotionCab. Seus valores não são sobrescritos: eles voltam quando você desativa isto.",
-      "managed_toast": "Opções de câmera desativadas. Você pode desfazer isso na aba Configurações.",
       "disabled": "Desativado",
       "uneven_surfaces": "Simulação de superfície irregular",
       "steering_factor": "Fator de rotação da câmera interna",

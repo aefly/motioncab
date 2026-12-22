@@ -621,7 +621,6 @@
       "manage": "Vypnout vše",
       "managed": "Vypnout rušivé možnosti kamery ve hře",
       "managed_desc": "Vypne možnosti kamery ve hře, které narušují efekty MotionCab. Tvé hodnoty se nepřepíšou: vrátí se, když tuto volbu vypneš.",
-      "managed_toast": "Možnosti kamery vypnuty. Vrátit to můžeš na kartě Nastavení.",
       "disabled": "Vypnuto",
       "uneven_surfaces": "Simulace nerovného povrchu",
       "steering_factor": "Rozsah otáčení kamery při zatáčení",

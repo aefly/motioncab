@@ -621,7 +621,6 @@
       "manage": "Turn All Off",
       "managed": "Turn off the game's conflicting camera options",
       "managed_desc": "Turns off the game's camera options that get in the way of MotionCab's effects. Your own values aren't overwritten: they come back when you turn this off.",
-      "managed_toast": "Camera options turned off. You can undo it in the Settings tab.",
       "disabled": "Disabled",
       "uneven_surfaces": "Uneven surface simulation",
       "steering_factor": "Steering camera rotation factor",

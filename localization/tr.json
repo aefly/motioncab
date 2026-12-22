@@ -621,7 +621,6 @@
       "manage": "Tümünü kapat",
       "managed": "Oyunun engelleyici kamera seçeneklerini kapat",
       "managed_desc": "Oyunun MotionCab efektlerini engelleyen kamera seçeneklerini kapatır. Kendi değerlerinizin üzerine yazılmaz: bunu kapattığınızda geri gelirler.",
-      "managed_toast": "Kamera seçenekleri kapatıldı. Bunu Ayarlar sekmesinden geri alabilirsiniz.",
       "disabled": "Devre dışı",
       "uneven_surfaces": "Bozuk zemin simülasyonu",
       "steering_factor": "Direksiyon takipli kamera dönüşü çarpanı",
