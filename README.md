@@ -71,7 +71,7 @@ active while in the interior (cabin) camera view.
 
 1. Install [SPF Framework][spf-framework-download] in your game's
    `bin/win_x64/plugins/` folder.
-2. Install [MotionCab][motioncab-web] in your game's
+2. Install [MotionCab][motioncab-download] in your game's
    `bin/win_x64/plugins/spfPlugins/` folder.
 3. Start your game and enable **MotionCab** in SPF's plugin manager.
 
@@ -335,7 +335,7 @@ This project is licensed under the [GPL-3.0](./LICENSE) license.
 
 [spf-framework]: https://github.com/TrackAndTruckDevs/SPF-Framework/
 [spf-framework-download]: https://github.com/TrackAndTruckDevs/SPF-Framework/releases/latest
-[motioncab-web]: https://motioncab.com
+[motioncab-download]: https://github.com/aefly/motioncab/releases/latest
 [cmake]: https://github.com/kitware/cmake
 [mingw-w64]: https://www.mingw-w64.org/
 [ninja]: https://ninja-build.org/
