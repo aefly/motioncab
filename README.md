@@ -64,8 +64,8 @@ camera control, keybind rebinding, and the in-game settings UI.
   automatically
 - **Localized** — available in 15 languages
 
-Every effect above is independently customizable and toggleable, and only
-active while in the interior (cabin) camera view.
+Every effect can be toggled and customized on its own. Camera effects are only
+visible in the cabin view.
 
 ## Installation
 

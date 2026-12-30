@@ -534,7 +534,7 @@
       "tips": "提示",
       "tip_reset": "右键单击任意滑块可将其恢复为默认值。",
       "tip_per_truck": "设置按卡车保存：更改只对你正在驾驶的卡车生效。",
-      "tip_interior": "所有效果仅在车内视角下生效。",
+      "tip_interior": "摄像机效果仅在驾驶室视角下可见。",
       "credits": "致谢",
       "credits_text": "SPF Framework 及其贡献者。"
     },

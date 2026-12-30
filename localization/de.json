@@ -534,7 +534,7 @@
       "tips": "Tipps",
       "tip_reset": "Rechtsklick auf einen Regler setzt ihn auf seinen Standardwert zurück.",
       "tip_per_truck": "Einstellungen werden pro LKW gespeichert: Eine Änderung gilt nur für den LKW, den du gerade fährst.",
-      "tip_interior": "Alle Effekte funktionieren nur in der Innenkamera.",
+      "tip_interior": "Kameraeffekte sind nur in der Kabinenansicht sichtbar.",
       "credits": "Danksagungen",
       "credits_text": "SPF Framework und Mitwirkende."
     },

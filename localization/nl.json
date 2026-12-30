@@ -534,7 +534,7 @@
       "tips": "Tips",
       "tip_reset": "Klik met rechts op een schuifregelaar om hem terug te zetten naar de standaardwaarde.",
       "tip_per_truck": "Instellingen worden per truck opgeslagen: een wijziging geldt alleen voor de truck waarin je rijdt.",
-      "tip_interior": "Alle effecten werken alleen in de binnencamera.",
+      "tip_interior": "Camera-effecten zijn alleen zichtbaar in de cabineweergave.",
       "credits": "Credits",
       "credits_text": "SPF Framework en bijdragers."
     },

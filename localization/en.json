@@ -534,7 +534,7 @@
       "tips": "Tips",
       "tip_reset": "Right-click any slider to reset it to its default value.",
       "tip_per_truck": "Settings are saved per truck: a change applies only to the truck you're driving.",
-      "tip_interior": "Every effect works in the interior camera only.",
+      "tip_interior": "Camera effects are only visible in the cabin view.",
       "credits": "Credits",
       "credits_text": "SPF Framework and contributors."
     },

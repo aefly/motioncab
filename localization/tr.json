@@ -534,7 +534,7 @@
       "tips": "İpuçları",
       "tip_reset": "Varsayılan değerine sıfırlamak için herhangi bir kaydırıcıya sağ tıklayın.",
       "tip_per_truck": "Ayarlar tır başına kaydedilir: bir değişiklik yalnızca sürdüğünüz tıra uygulanır.",
-      "tip_interior": "Tüm efektler yalnızca iç kamerada çalışır.",
+      "tip_interior": "Kamera efektleri yalnızca kabin görünümünde görünür.",
       "credits": "Emeği geçenler",
       "credits_text": "SPF Framework ve katkıda bulunanlar."
     },

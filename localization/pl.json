@@ -534,7 +534,7 @@
       "tips": "Wskazówki",
       "tip_reset": "Kliknij prawym przyciskiem dowolny suwak, aby przywrócić jego wartość domyślną.",
       "tip_per_truck": "Ustawienia są zapisywane dla każdej ciężarówki: zmiana dotyczy tylko ciężarówki, którą prowadzisz.",
-      "tip_interior": "Wszystkie efekty działają tylko w kamerze wewnętrznej.",
+      "tip_interior": "Efekty kamery są widoczne tylko w widoku z kabiny.",
       "credits": "Podziękowania",
       "credits_text": "SPF Framework i współtwórcy."
     },

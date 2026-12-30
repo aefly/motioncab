@@ -534,7 +534,7 @@
       "tips": "Tipy",
       "tip_reset": "Pravým kliknutím na libovolný posuvník obnovíte jeho výchozí hodnotu.",
       "tip_per_truck": "Nastavení se ukládají pro každý tahač zvlášť: změna platí jen pro tahač, který právě řídíte.",
-      "tip_interior": "Všechny efekty fungují pouze ve vnitřní kameře.",
+      "tip_interior": "Efekty kamery jsou viditelné pouze v pohledu z kabiny.",
       "credits": "Poděkování",
       "credits_text": "SPF Framework a přispěvatelé."
     },

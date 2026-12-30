@@ -534,7 +534,7 @@
       "tips": "Astuces",
       "tip_reset": "Clic droit sur un curseur pour le remettre à sa valeur par défaut.",
       "tip_per_truck": "Les réglages sont enregistrés par camion : un changement ne s'applique qu'au camion que vous conduisez.",
-      "tip_interior": "Tous les effets ne fonctionnent qu'en caméra intérieure.",
+      "tip_interior": "Les effets de caméra sont visibles uniquement en vue cabine.",
       "credits": "Crédits",
       "credits_text": "SPF Framework et ses contributeurs."
     },

@@ -534,7 +534,7 @@
       "tips": "Consejos",
       "tip_reset": "Haz clic derecho en cualquier control deslizante para restablecer su valor predeterminado.",
       "tip_per_truck": "Los ajustes se guardan por camión: un cambio solo se aplica al camión que conduces.",
-      "tip_interior": "Todos los efectos funcionan solo con la cámara interior.",
+      "tip_interior": "Los efectos de cámara solo son visibles en la vista de cabina.",
       "credits": "Créditos",
       "credits_text": "SPF Framework y sus colaboradores."
     },

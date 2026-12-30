@@ -534,7 +534,7 @@
       "tips": "Suggerimenti",
       "tip_reset": "Clic destro su un cursore per ripristinarne il valore predefinito.",
       "tip_per_truck": "Le impostazioni sono salvate per camion: una modifica vale solo per il camion che stai guidando.",
-      "tip_interior": "Tutti gli effetti funzionano solo con la telecamera interna.",
+      "tip_interior": "Gli effetti della telecamera sono visibili solo nella visuale dalla cabina.",
       "credits": "Riconoscimenti",
       "credits_text": "SPF Framework e i suoi collaboratori."
     },

@@ -534,7 +534,7 @@
       "tips": "Dicas",
       "tip_reset": "Clique com o botão direito em qualquer controle deslizante para voltar ao valor padrão.",
       "tip_per_truck": "As configurações são salvas por caminhão: uma mudança vale só para o caminhão que você está dirigindo.",
-      "tip_interior": "Todos os efeitos funcionam apenas na câmera interna.",
+      "tip_interior": "Os efeitos de câmera são visíveis apenas na visão da cabine.",
       "credits": "Créditos",
       "credits_text": "SPF Framework e colaboradores."
     },
