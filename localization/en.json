@@ -21,7 +21,7 @@
   },
   "window": {
     "title": "MotionCab Quick Settings",
-    "desc": "Quick access to every effect's settings, as an alternative to the Custom Settings tab."
+    "desc": "Quick access to every effect's settings."
   },
   "keybinds": {
     "ui_toggle": {

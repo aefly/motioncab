@@ -21,7 +21,7 @@
   },
   "window": {
     "title": "Szybkie ustawienia MotionCab",
-    "desc": "Szybki dostęp do ustawień każdego efektu, jako alternatywa dla karty Ustawienia niestandardowe."
+    "desc": "Szybki dostęp do ustawień każdego efektu."
   },
   "keybinds": {
     "ui_toggle": {

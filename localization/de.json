@@ -21,7 +21,7 @@
   },
   "window": {
     "title": "MotionCab Schnelleinstellungen",
-    "desc": "Schneller Zugriff auf die Einstellungen aller Effekte, als Alternative zum Tab „Benutzerdefinierte Einstellungen“."
+    "desc": "Schneller Zugriff auf die Einstellungen aller Effekte."
   },
   "keybinds": {
     "ui_toggle": {

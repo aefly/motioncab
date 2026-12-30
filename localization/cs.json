@@ -21,7 +21,7 @@
   },
   "window": {
     "title": "Rychlé nastavení MotionCab",
-    "desc": "Rychlý přístup k nastavení všech efektů jako alternativa k záložce Vlastní nastavení."
+    "desc": "Rychlý přístup k nastavení všech efektů."
   },
   "keybinds": {
     "ui_toggle": {

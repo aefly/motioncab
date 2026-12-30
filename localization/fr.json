@@ -21,7 +21,7 @@
   },
   "window": {
     "title": "Réglages rapides MotionCab",
-    "desc": "Accès rapide aux réglages de chaque effet, en alternative à l'onglet Paramètres personnalisés."
+    "desc": "Accès rapide aux réglages de chaque effet."
   },
   "keybinds": {
     "ui_toggle": {

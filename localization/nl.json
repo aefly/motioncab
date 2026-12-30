@@ -21,7 +21,7 @@
   },
   "window": {
     "title": "MotionCab Snelle instellingen",
-    "desc": "Snelle toegang tot de instellingen van elk effect, als alternatief voor het tabblad Aangepaste instellingen."
+    "desc": "Snelle toegang tot de instellingen van elk effect."
   },
   "keybinds": {
     "ui_toggle": {

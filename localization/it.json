@@ -21,7 +21,7 @@
   },
   "window": {
     "title": "Impostazioni rapide di MotionCab",
-    "desc": "Accesso rapido alle impostazioni di ogni effetto, in alternativa alla scheda Impostazioni personalizzate."
+    "desc": "Accesso rapido alle impostazioni di ogni effetto."
   },
   "keybinds": {
     "ui_toggle": {

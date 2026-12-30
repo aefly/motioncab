@@ -21,7 +21,7 @@
   },
   "window": {
     "title": "MotionCab 快速设置",
-    "desc": "快速访问每个效果的设置，可替代“自定义设置”选项卡。"
+    "desc": "快速访问每个效果的设置。"
   },
   "keybinds": {
     "ui_toggle": {
