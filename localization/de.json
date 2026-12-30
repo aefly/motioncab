@@ -417,7 +417,7 @@
         "hint": "Diese Taste ist unabhängig von der spieleigenen Taste „Zoom der Innenansicht“.",
         "zoom_fov_deg": {
           "title": "Zoomstufe",
-          "desc": "Wie stark herangezoomt wird, solange die Zoomtaste gehalten wird. Niedriger = stärker gezoomt."
+          "desc": "Wie stark die Ansicht herangezoomt wird. Niedriger = stärker gezoomt."
         },
         "smoothing_time": {
           "title": "Glättung",

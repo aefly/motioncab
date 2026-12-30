@@ -417,7 +417,7 @@
         "hint": "Esta tecla é separada da tecla nativa do jogo \"Zoom na câmera interna\".",
         "zoom_fov_deg": {
           "title": "Nível de zoom",
-          "desc": "Quanto a visão se aproxima enquanto você segura a tecla de zoom. Mais baixo = mais zoom."
+          "desc": "Quanto a visão se aproxima. Mais baixo = mais zoom."
         },
         "smoothing_time": {
           "title": "Suavização",

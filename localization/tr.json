@@ -417,7 +417,7 @@
         "hint": "Bu tuş, oyunun \"İç Kamera Yakınlaştırma\" tuşundan bağımsızdır.",
         "zoom_fov_deg": {
           "title": "Yakınlaştırma seviyesi",
-          "desc": "Yakınlaştırma tuşunu basılı tutarken görüntünün ne kadar yakınlaştığı. Düşük = daha fazla yakınlaştırma."
+          "desc": "Görüntünün ne kadar yakınlaştığı. Düşük = daha fazla yakınlaştırma."
         },
         "smoothing_time": {
           "title": "Yumuşatma",

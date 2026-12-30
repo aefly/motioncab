@@ -207,7 +207,7 @@ tuned, copy that truck's settings from the **Settings** tab's list.
 | `gps_tone_boost`             | 8       | How much that part of the GPS voice stands out: below zero softens it.                                                                 |
 | `gps_high_cut`               | 12000   | Where the GPS voice's highs stop: lower sounds duller.                                                                                 |
 | **Manual Zoom**              |         |                                                                                                                                        |
-| `zoom_fov_deg`               | 40.0    | How zoomed in the view gets while holding the zoom key. Lower = more zoomed in.                                                        |
+| `zoom_fov_deg`               | 40.0    | How far the view zooms in. Lower = more zoomed in.                                                                                     |
 | `smoothing_time`             | 0.25    | How smooth the zoom in/out feels.                                                                                                      |
 | **Blindspot Viewer**         |         |                                                                                                                                        |
 | `pos_x`                      | -0.06   | How far your head moves left or right while peeking.                                                                                   |

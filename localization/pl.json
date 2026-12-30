@@ -417,7 +417,7 @@
         "hint": "Ten klawisz jest niezależny od klawisza gry „Przybliżenie kamery wewnętrznej”.",
         "zoom_fov_deg": {
           "title": "Poziom przybliżenia",
-          "desc": "Jak bardzo przybliża się widok, gdy trzymasz klawisz zoomu. Niżej = większe przybliżenie."
+          "desc": "Jak bardzo przybliża się widok. Niżej = większe przybliżenie."
         },
         "smoothing_time": {
           "title": "Wygładzanie",

@@ -417,7 +417,7 @@
         "hint": "Deze toets staat los van de standaardtoets 'Interieur zoom' van het spel.",
         "zoom_fov_deg": {
           "title": "Zoomniveau",
-          "desc": "Hoe ver het beeld inzoomt zolang je de zoomtoets vasthoudt. Lager = verder ingezoomd."
+          "desc": "Hoe ver het beeld inzoomt. Lager = verder ingezoomd."
         },
         "smoothing_time": {
           "title": "Demping",

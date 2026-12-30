@@ -417,7 +417,7 @@
         "hint": "Tato klávesa je nezávislá na herní klávese „Přiblížit vnitřní kameru“.",
         "zoom_fov_deg": {
           "title": "Úroveň přiblížení",
-          "desc": "Jak moc se pohled přiblíží při držení klávesy přiblížení. Nižší = větší přiblížení."
+          "desc": "Jak moc se pohled přiblíží. Nižší = větší přiblížení."
         },
         "smoothing_time": {
           "title": "Vyhlazení",

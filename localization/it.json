@@ -417,7 +417,7 @@
         "hint": "Questo tasto è separato dal tasto nativo del gioco «Zoom visuale interna».",
         "zoom_fov_deg": {
           "title": "Livello di zoom",
-          "desc": "Quanto si ingrandisce la vista tenendo premuto il tasto zoom. Più basso = più ingrandito."
+          "desc": "Quanto si ingrandisce la vista. Più basso = più ingrandito."
         },
         "smoothing_time": {
           "title": "Smorzamento",

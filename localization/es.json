@@ -417,7 +417,7 @@
         "hint": "Esta tecla es independiente de la tecla nativa del juego «Zoom de cámara de cabina».",
         "zoom_fov_deg": {
           "title": "Nivel de zoom",
-          "desc": "Cuánto se acerca la vista mientras mantienes la tecla de zoom. Más bajo = más zoom."
+          "desc": "Cuánto se acerca la vista. Más bajo = más zoom."
         },
         "smoothing_time": {
           "title": "Suavizado",
