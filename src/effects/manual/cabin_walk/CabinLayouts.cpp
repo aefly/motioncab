@@ -1,6 +1,8 @@
 #include "CabinLayouts.hpp"
 
+#include "core/PluginContext.hpp"
 #include "effects/manual/cabin_walk/CabinPresets.hpp"
+#include "settings/Settings.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -148,13 +150,24 @@ void NormalizeCabinLayout(CabinLayout &layout) {
 }
 
 SPF_Config_Handle *CabinLayoutStore::Handle(bool create) {
-  if (handle_ || !config_ || path_.empty())
+  if (handle_ || open_failed_ || !config_ || path_.empty())
     return handle_;
   // Opening a custom context creates a missing file, so not before there's
   // a layout to write.
   std::error_code ec;
-  if (create || std::filesystem::exists(path_, ec))
-    handle_ = config_->Cfg_CreateCustomContext(path_.c_str());
+  if (!create && !std::filesystem::exists(path_, ec))
+    return nullptr;
+  handle_ = config_->Cfg_CreateCustomContext(path_.c_str());
+  if (handle_) {
+    // Save writes some thirty values: once at the end, not after each.
+    config_->Cfg_SetAutoSave(handle_, false);
+  } else {
+    open_failed_ = true;
+    Context().LogFmt(
+        SPF_LOG_WARN,
+        "(CabinWalk) Couldn't open %s, cabin layouts won't be saved",
+        path_.c_str());
+  }
   return handle_;
 }
 
@@ -201,7 +214,8 @@ void CabinLayoutStore::Save(const std::string &truck_key,
   if (!h)
     return;
   for (const CabinLayoutField &f : kFields)
-    config_->Cfg_SetFloat(h, Key(truck_key, f.name).c_str(), f.Of(layout));
+    config_->Cfg_SetFloat(h, Key(truck_key, f.name).c_str(),
+                          settings::Stored(f.Of(layout)));
   config_->Cfg_SetBool(h, Key(truck_key, "has_passenger").c_str(),
                        layout.has_passenger);
   config_->Cfg_SetBool(h, Key(truck_key, "has_bunk").c_str(), layout.has_bunk);

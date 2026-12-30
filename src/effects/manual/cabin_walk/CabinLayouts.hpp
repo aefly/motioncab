@@ -120,7 +120,8 @@ public:
   void Forget(const std::string &truck_key);
 
 private:
-  // Null while the file doesn't exist, unless `create`.
+  // Null while the file doesn't exist, unless `create`, or if it can't be
+  // opened (tried once).
   SPF_Config_Handle *Handle(bool create);
   std::optional<CabinLayout> Read(SPF_Config_Handle *h,
                                   const std::string &truck_key) const;
@@ -128,6 +129,7 @@ private:
   SPF_Config_API *config_;
   std::string path_;
   SPF_Config_Handle *handle_ = nullptr;
+  bool open_failed_ = false;
 };
 
 } // namespace motioncab
