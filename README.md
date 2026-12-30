@@ -71,8 +71,8 @@ active while in the interior (cabin) camera view.
 
 1. Install [SPF Framework][spf-framework-download] in your game's
    `bin/win_x64/plugins/` folder.
-2. Install [MotionCab][motioncab-download] in your game's
-   `bin/win_x64/plugins/spfPlugins/` folder.
+2. Download the [MotionCab][motioncab-download] `.zip` and extract it into
+   your game's `bin/win_x64/` folder.
 3. Start your game and enable **MotionCab** in SPF's plugin manager.
 
 ## Game Settings
