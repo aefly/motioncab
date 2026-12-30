@@ -95,13 +95,24 @@ jobs:
           sudo mkdir -p /var/cache/apt/archives
           sudo chown -R "$(id -u):$(id -g)" /var/cache/apt/archives
 
+      - name: List MinGW-w64 packages
+        id: mingw
+        shell: bash
+        run: |
+          set -eo pipefail
+          sudo apt-get update
+          packages="$(apt-get install -y -qq --print-uris mingw-w64 | awk '/\.deb / { print $2 }' | sort)"
+          [ -n "$packages" ] || { echo "No package to install found."; exit 1; }
+          echo "$packages"
+          echo "hash=$(echo "$packages" | sha256sum | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/cache@v6
         with:
           path: /var/cache/apt/archives/*.deb
-          key: mingw-${{ runner.os }}
+          key: mingw-${{ runner.os }}-${{ steps.mingw.outputs.hash }}
 
       - name: Install MinGW-w64
-        run: sudo apt-get update && sudo apt-get install -y mingw-w64
+        run: sudo apt-get install -y mingw-w64
 
       - name: Install CMake and Ninja
         uses: lukka/get-cmake@v4.5.1
