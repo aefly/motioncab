@@ -371,7 +371,7 @@ void OnUpdate() {
     ctx.core->telemetry->Tel_GetGameState(ctx.telemetry_handle, &game_state,
                                           sizeof(game_state));
     ctx.game_paused = IsGamePaused(ctx, game_state);
-    if (game_state.paused) {
+    if (ctx.game_paused) {
       if (ctx.manual_zoom) {
         if (ctx.was_interior_last_frame)
           ctx.manual_zoom->RestoreFov();
@@ -385,12 +385,12 @@ void OnUpdate() {
         ctx.cabin_walk->OnPaused();
       if (ctx.cabin_audio)
         ctx.cabin_audio->UpdatePaused();
-      // "Paused" covers every native menu, F4's seat/FOV overlay included,
-      // which still reports the interior camera: the effects would keep
-      // moving behind it otherwise. They pick up where they were once it
-      // resumes: resetting them then snapped the view to neutral and ended
-      // the toggled looks. In case the game put the head back meanwhile, the
-      // rotation is checked as on a return to the cabin.
+      // "Paused" covers every native menu, F4's seat/FOV overlay and the menu
+      // a save loads into included, which still report the interior camera:
+      // the effects would keep moving behind them otherwise. They pick up where
+      // they were once it resumes: resetting them then snapped the view to
+      // neutral and ended the toggled looks. In case the game put the head back
+      // meanwhile, the rotation is checked as on a return to the cabin.
       if (ctx.was_interior_last_frame)
         ctx.camera_rig.OnInteriorEntered();
       ctx.has_last_update_time = false;
@@ -412,7 +412,7 @@ void OnUpdate() {
       ctx.cabin_walk->OnLeftInterior();
     // Without a truck there's no cabin to hear it from.
     if (ctx.cabin_audio) {
-      if (truck_settings::HasTruck() && !ctx.game_paused)
+      if (truck_settings::HasTruck())
         ctx.cabin_audio->UpdateOutside();
       else
         ctx.cabin_audio->UpdatePaused();
@@ -484,13 +484,8 @@ void OnUpdate() {
   offset.pitch += walk.pitch;
   offset.roll += walk.roll;
   offset.fov += walk.fov;
-  // The menu a save loads into (its truck, its jobs) isn't paused for
-  // telemetry and shows the interior camera: the radio played there isn't
-  // heard from the cabin.
-  if (ctx.cabin_audio && ctx.game_paused)
-    ctx.cabin_audio->UpdatePaused();
   // Before Apply, while Base() still takes out last frame's offset.
-  else if (ctx.cabin_audio)
+  if (ctx.cabin_audio)
     ctx.cabin_audio->Update(ctx.camera_rig.Base(*pose).yaw_rad +
                                 offset.yaw * math::kDegToRad,
                             offset);
