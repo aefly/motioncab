@@ -305,43 +305,43 @@
           "desc": "How bright the cabin's speakers sound."
         },
         "blend": {
-          "title": "Speaker blend",
+          "title": "Speaker Blend",
           "desc": "How much each door speaker also plays the other channel."
         },
         "reverb": {
-          "title": "Cabin echo",
+          "title": "Cabin Echo",
           "desc": "How much the cabin's walls and windshield reflect the radio."
         },
         "room_size": {
-          "title": "Cabin size",
+          "title": "Cabin Size",
           "desc": "How long the cabin's reflections last."
         },
         "radio_volume": {
-          "title": "Radio volume",
+          "title": "Radio Volume",
           "desc": "How loud the radio is, on top of the game's own volume."
         },
         "gps": {
-          "title": "GPS voice",
+          "title": "GPS Voice",
           "desc": "Plays the GPS voice through the cabin's speakers like the radio, following your head too."
         },
         "gps_low_cut": {
-          "title": "Voice low cut",
+          "title": "Voice Low Cut",
           "desc": "How much of the GPS voice's lows go: higher sounds thinner, like a small speaker."
         },
         "gps_high_cut": {
-          "title": "Voice high cut",
+          "title": "Voice High Cut",
           "desc": "Where the GPS voice's highs stop: lower sounds duller."
         },
         "gps_tone": {
-          "title": "Voice tone",
+          "title": "Voice Tone",
           "desc": "Which part of the GPS voice the tone boost brings out: lower sounds boxy, higher nasal."
         },
         "gps_tone_boost": {
-          "title": "Voice tone boost",
+          "title": "Voice Tone Boost",
           "desc": "How much that part of the GPS voice stands out: below zero softens it."
         },
         "gps_volume": {
-          "title": "Voice volume",
+          "title": "Voice Volume",
           "desc": "How loud the GPS voice is, on top of the game's own volume."
         },
         "duck": {
@@ -477,7 +477,7 @@
     "no_truck": "No truck loaded",
     "no_truck_hint": "Get in a truck to change its settings.",
     "trucks": {
-      "section": "Tuned trucks ({count})",
+      "section": "Tuned Trucks ({count})",
       "changed": "{count} settings changed",
       "none": "No truck has settings of its own yet.",
       "reset_tip": "Reset this truck's settings to their defaults.",
@@ -609,7 +609,7 @@
     },
     "modified": "Changed from its default.",
     "cabin_audio": {
-      "test_voice": "Play a GPS line",
+      "test_voice": "Play a GPS Line",
       "test_voice_hint": "Plays one of the game's GPS lines, to tune the voice without driving.",
       "test_voice_missing": "No GPS voice found in the game's sounds."
     },
