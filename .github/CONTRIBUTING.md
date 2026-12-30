@@ -146,8 +146,9 @@ language file, then look it up with `loc::Tr()` (see
 `src/util/Loc.hpp`). A setting's title and description live under
 its own config key plus `.title`/`.desc`
 (e.g. `settings.road.suspension.reactivity.title`).
-`check-localization.py` also fails if `en.json` lacks a key the code needs
-for a setting, a settings group or effect, an effect's hint or a keybind.
+`check-localization.py` also fails if `en.json` lacks a key the code uses.
+It reads them from the string literals in `src/`: a key built at runtime
+from a new prefix has to be added to the script (`BUILT_PREFIXES`).
 
 ## Commit messages
 
