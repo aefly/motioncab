@@ -239,8 +239,7 @@ void DrawCopyPopup(SPF_UI_API *ui) {
 
 } // namespace
 
-void DrawSettingsTab(SPF_UI_API *ui, SPF_Config_API * /*cfg*/,
-                     SPF_Config_Handle * /*h*/) {
+void DrawSettingsTab(SPF_UI_API *ui) {
   DrawTruckBanner(ui);
   ui->UI_Spacing();
 

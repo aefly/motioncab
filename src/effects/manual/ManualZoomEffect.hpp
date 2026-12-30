@@ -25,7 +25,6 @@ public:
                    SPF_KeyBinds_Handle *keybinds_handle, CameraRig *rig);
 
   bool IsEnabled() const { return enabled_; }
-  void SetEnabled(bool enabled) { enabled_ = enabled; }
 
   void LoadConfig();
   void Reset();

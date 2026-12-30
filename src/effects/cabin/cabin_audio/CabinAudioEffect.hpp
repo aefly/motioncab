@@ -23,7 +23,6 @@ public:
   CabinAudioEffect(SPF_Config_API *config_api,
                    SPF_Config_Handle *config_handle);
 
-  bool IsEnabled() const { return enabled_; }
   void LoadConfig();
   void OnTruckConstantsChanged(const SPF_TruckConstants &constants);
 

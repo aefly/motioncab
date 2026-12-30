@@ -250,17 +250,12 @@ void *FmodLibrary::FindBus(void *studio, const char *name) const {
   return found;
 }
 
-void FmodLibrary::LogBuses(void *studio, const char *filter) const {
+void FmodLibrary::LogBuses(void *studio) const {
   PluginContext &ctx = Context();
   int bank_count = 0;
   Studio_System_GetBankCount(studio, &bank_count);
-  ctx.LogFmt(SPF_LOG_INFO,
-             "(CabinAudio) Buses in %d banks matching \"%s\":", bank_count,
-             filter ? filter : "");
-  const std::string needle = filter ? strings::ToLower(filter) : "";
+  ctx.LogFmt(SPF_LOG_INFO, "(CabinAudio) Buses in %d banks:", bank_count);
   ForEachBus(studio, [&](void *bus, const char *path) {
-    if (strings::ToLower(path).find(needle) == std::string::npos)
-      return false;
     void *group = nullptr;
     const int result = Studio_Bus_GetChannelGroup(bus, &group);
     ctx.LogFmt(SPF_LOG_INFO, "(CabinAudio)   %s (bus %p, group %p, result %d)",

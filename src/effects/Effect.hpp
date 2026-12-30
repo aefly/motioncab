@@ -31,7 +31,6 @@ public:
   virtual ~Effect() = default;
 
   virtual bool IsEnabled() const = 0;
-  virtual void SetEnabled(bool enabled) = 0;
 
   virtual void LoadConfig() = 0;
 

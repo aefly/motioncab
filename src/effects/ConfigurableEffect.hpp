@@ -40,7 +40,6 @@ private:
 class ConfigurableEffect : public Effect {
 public:
   bool IsEnabled() const override { return enabled_; }
-  void SetEnabled(bool enabled) override { enabled_ = enabled; }
   std::string_view Id() const override { return id_; }
 
   void LoadConfig() final {

@@ -1,11 +1,19 @@
 #include "CabinPresets.hpp"
 
 #include <algorithm>
+#include <iterator>
 
 namespace motioncab {
 
 namespace {
 
+struct CabinPreset {
+  std::string_view key;
+  CabinLayout layout;
+};
+
+// ETS2's and ATS's together: no key is shared between them.
+//
 // Calibrated by hand in game, in each model's smallest sleeper cabin (a
 // bus's aisle stops short of the back row, so it fits every length). Every
 // field is written out, so an entry can be copied to or from a player's
@@ -936,8 +944,6 @@ constexpr CabinPreset kPresets[] = {
 };
 
 } // namespace
-
-std::span<const CabinPreset> CabinPresets() { return kPresets; }
 
 const CabinLayout *FindCabinPreset(std::string_view key) {
   const auto it = std::find_if(

@@ -24,7 +24,7 @@ public:
   void *CoreSystem(void *studio) const;
   // The bus whose path's last part is `name` (case-insensitive).
   void *FindBus(void *studio, const char *name) const;
-  void LogBuses(void *studio, const char *filter = nullptr) const;
+  void LogBuses(void *studio) const;
   // FMOD's DSP type enum isn't stable across versions, names are.
   void *CreateDspByName(void *core, const char *name) const;
   // -1 if it has none.

@@ -318,7 +318,7 @@ bool DrawTabs(SPF_UI_API *ui, SPF_Config_API *cfg, SPF_Config_Handle *h,
   if (settings_tab_open) {
     const float region_top = ui->UI_GetCursorPosY();
     BeginTabContent(ui, kTabs[4].id, false);
-    DrawSettingsTab(ui, cfg, h);
+    DrawSettingsTab(ui);
     g_tab_min_h = FitHeight(ui, region_top, ui->UI_GetCursorPosY(), false);
     ui->UI_EndChild();
     ui->UI_EndTabItem();

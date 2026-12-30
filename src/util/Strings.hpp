@@ -6,13 +6,7 @@
 
 namespace motioncab::strings {
 
-inline std::string ToLower(std::string_view s) {
-  std::string out(s);
-  for (char &c : out)
-    c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-  return out;
-}
-
+// ASCII only.
 inline bool EqualsIgnoreCase(std::string_view a, std::string_view b) {
   if (a.size() != b.size())
     return false;
@@ -73,8 +67,8 @@ inline void AppendUtf8(std::string &out, char32_t c) {
 
 } // namespace detail
 
-// Lowercases UTF-8 for a case-insensitive search in any of our languages:
-// ToLower only knows ASCII. Malformed bytes are copied as they are.
+// Lowercases UTF-8 for a case-insensitive search in any of our languages.
+// Malformed bytes are copied as they are.
 inline std::string FoldCase(std::string_view s) {
   std::string out;
   out.reserve(s.size());

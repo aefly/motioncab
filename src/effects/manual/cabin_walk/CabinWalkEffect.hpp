@@ -39,7 +39,6 @@ public:
                   SPF_KeyBinds_Handle *keybinds_handle, SPF_UI_API *ui_api,
                   CabinLayoutStore *layouts);
 
-  bool IsEnabled() const { return enabled_; }
   void LoadConfig();
 
   // `base` is the player's own pose, under every offset.
