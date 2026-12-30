@@ -925,6 +925,8 @@ void CabinWalkEffect::OnTruckConstantsChanged(
   centerline_x_ = centerline_x;
   truck_name_ = std::string(constants.brand) + " " + constants.name;
   LoadLayout();
+  // The look and defaults held are the last truck's.
+  hold_rotation_time_ = 0.0f;
   if (!AtWheel())
     SnapToWheel();
 }
@@ -945,6 +947,7 @@ void CabinWalkEffect::SnapToWheel() {
   walk_to_.reset();
   pos_ = base_;
   base_rotation_.reset();
+  hold_rotation_time_ = 0.0f;
   motion_pitch_deg_ = 0.0f;
   motion_roll_deg_ = 0.0f;
   camera_override_.Forget();
@@ -953,8 +956,17 @@ void CabinWalkEffect::SnapToWheel() {
 }
 
 void CabinWalkEffect::Shutdown(SPF_Camera_API *camera) {
-  if (camera)
+  if (camera) {
+    // Re-activating the camera leaves its defaults on the current look, and
+    // there's no later Update() to put the truck's own back. Sat back down a
+    // moment ago, they may still be waiting for it too.
+    const bool refreshing =
+        camera_override_.engaged() || hold_rotation_time_ > 0.0f;
     camera_override_.Restore(camera);
+    if (refreshing)
+      camera_override_.EndRefresh(camera);
+  }
+  hold_rotation_time_ = 0.0f;
   SetMouseBlocked(false);
   SetWalkKeysBlocked(false);
 }
