@@ -6,7 +6,7 @@
 #include <string_view>
 
 // Every setting, declared once: the manifest, the Quick Settings window, the
-// profiles and the effects' defaults all read this table.
+// per-truck settings and the effects' defaults all read this table.
 namespace motioncab::settings {
 
 enum class Type { kBool, kFloat };

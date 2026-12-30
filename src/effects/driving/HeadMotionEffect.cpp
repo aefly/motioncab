@@ -5,7 +5,7 @@ namespace motioncab {
 namespace {
 // The strength settings scale these.
 constexpr float kTranslationGain = 0.03f; // meters per m/s^2
-constexpr float kRotationGain = 8.6f;     // degrees per rad/s
+constexpr float kRotationGain = 8.6f;     // degrees per rotation/s
 } // namespace
 
 void HeadMotionEffect::LoadSettings() {
