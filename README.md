@@ -256,6 +256,7 @@ game's `plugins/spfPlugins/MotionCab/`.
 │   │   └── Keybinds.hpp              Keybind action names and key polling helpers
 │   ├── game/
 │   │   ├── CameraRig.cpp / .hpp      Writes the effects' offset into the interior camera
+│   │   ├── GameKeys.cpp / .hpp       The game functions sharing a key with one of ours
 │   │   ├── GameSettings.cpp / .hpp   The game's camera options to turn off, read through SPF
 │   │   └── Telemetry.hpp             Telemetry readings shared by effects
 │   ├── util/
@@ -307,7 +308,7 @@ game's `plugins/spfPlugins/MotionCab/`.
 │   └── version.rc.in                 Windows version resource
 ├── .github/workflows/build.yaml      CI/CD
 ├── .github/scripts/
-│   └── check-localization.py         Checks every language file against en.json
+│   └── check-localization.py         Checks the language files against the code and en.json
 ├── .github/CONTRIBUTING.md           Build, coding standards, translations
 ├── CMakeLists.txt                    Plugin sources, deploy steps
 ├── CMakePresets.json                 Toolchain/build-type presets
