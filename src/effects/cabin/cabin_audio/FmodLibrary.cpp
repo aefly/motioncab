@@ -79,6 +79,14 @@ bool WriteSlot(void **slot, void *value) {
   return true;
 }
 
+// Keeps our DLL loaded until the game exits.
+bool PinOurDll() {
+  HMODULE self = nullptr;
+  return GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_PIN |
+                                GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
+                            reinterpret_cast<LPCWSTR>(&HookedUpdate), &self);
+}
+
 template <typename Fn> bool Resolve(HMODULE module, const char *name, Fn &out) {
   out = reinterpret_cast<Fn>(
       reinterpret_cast<void *>(GetProcAddress(module, name)));
@@ -154,14 +162,23 @@ bool FmodLibrary::Load() {
 
 void FmodLibrary::Unload() {
   if (update_slot) {
-    // Someone hooked it after us: putting the original back would drop
-    // theirs. Theirs calls ours, so there's no safe way out but to say so.
-    if (*update_slot != reinterpret_cast<void *>(&HookedUpdate))
-      Context().Log(SPF_LOG_ERROR,
-                    "(CabinAudio) Studio's update was hooked over ours");
-    else
-      WriteSlot(update_slot, reinterpret_cast<void *>(original_update));
-    update_slot = nullptr;
+    if (*update_slot == reinterpret_cast<void *>(&HookedUpdate) &&
+        WriteSlot(update_slot, reinterpret_cast<void *>(original_update))) {
+      update_slot = nullptr;
+    } else {
+      // Someone hooked it after us: putting the original back would drop
+      // theirs, which still calls ours. Ours has to outlive the unload then,
+      // and update_slot stays set: hooking again once reactivated would have
+      // the two hooks call each other forever.
+      if (PinOurDll())
+        Context().Log(SPF_LOG_WARN,
+                      "(CabinAudio) Studio's update is still hooked, "
+                      "motioncab.dll stays loaded until the game exits");
+      else
+        Context().Log(SPF_LOG_ERROR,
+                      "(CabinAudio) Studio's update is still hooked, and "
+                      "motioncab.dll couldn't be kept loaded");
+    }
   }
   captured_studio.store(nullptr, std::memory_order_relaxed);
   load_tried_ = false;

@@ -266,6 +266,9 @@ void OnActivated(const SPF_Core_API *core_api) {
   // base is taken from.
   truck_settings::EnsureBase(ctx);
 
+  // Still holds the last activation's effects if the DLL outlived its unload
+  // (see FmodLibrary::Unload).
+  ctx.effects = {};
   ctx.effects.Register(
       std::make_unique<HeadMotionEffect>(core_api->config, ctx.config_handle));
   ctx.effects.Register(std::make_unique<SteeringCameraEffect>(
